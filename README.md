@@ -6,8 +6,8 @@
 KrishiHaat enables buyers to pre-order upcoming seasonal harvests directly from verified Bangladeshi farmer groups and pay securely online with SSLCommerz.
 
 ## Live URLs
-- **Client Live URL:** `https://krishihaat.vercel.app` *(update after Vercel deploy)*
-- **Server Live URL:** `https://assignement-10-server.onrender.com` *(update after Render deploy)*
+- **Client Live URL:** `https://krishihaatbangladesh.vercel.app`
+- **Server Live URL:** `https://assignement-10-server.onrender.com`
 
 ## Test Credentials
 - **Admin:** `admin@krishihaat.com` / `Admin123`
