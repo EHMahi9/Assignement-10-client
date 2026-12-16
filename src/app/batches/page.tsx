@@ -2,7 +2,7 @@
 
 import { Suspense, useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Search, Filter, RotateCcw, ChevronLeft, ChevronRight, SlidersHorizontal } from "lucide-react";
+import { Search, RotateCcw, ChevronLeft, ChevronRight, SlidersHorizontal } from "lucide-react";
 import { apiFetch, type Batch } from "@/lib/api";
 import { BD_DISTRICTS, CROP_CATEGORIES } from "@/lib/districts";
 import { Navbar } from "@/components/Navbar";
@@ -105,6 +105,35 @@ function BatchesContent() {
 
         {/* Filter controls & Search bar */}
         <div className="mx-auto max-w-6xl px-4 py-8">
+          {/* Quick Category Pills */}
+          <div className="mb-4 flex flex-wrap gap-2">
+            <button
+              type="button"
+              onClick={() => updateFilters({ category: "" })}
+              className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                !category
+                  ? "bg-emerald-700 text-white shadow-sm"
+                  : "border border-slate-200 bg-white text-slate-700 hover:border-emerald-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+              }`}
+            >
+              All Harvests
+            </button>
+            {CROP_CATEGORIES.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => updateFilters({ category: cat })}
+                className={`rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                  category === cat
+                    ? "bg-emerald-700 text-white shadow-sm"
+                    : "border border-slate-200 bg-white text-slate-700 hover:border-emerald-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300"
+                }`}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
+
           <div className="rounded-2xl border border-emerald-950/10 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900 sm:p-6">
             <form onSubmit={handleSearchSubmit} className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
               {/* Search input */}
@@ -291,7 +320,7 @@ export default function BatchesPage() {
   return (
     <Suspense
       fallback={
-        <div className="flex min-h-screen flex-col bg-stone-50">
+        <div className="flex min-h-screen flex-col bg-stone-50 dark:bg-slate-950">
           <Navbar />
           <div className="flex flex-1 items-center justify-center">
             <div className="h-8 w-8 animate-spin rounded-full border-4 border-emerald-700 border-t-transparent" />

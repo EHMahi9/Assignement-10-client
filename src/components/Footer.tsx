@@ -48,9 +48,11 @@ export function Footer() {
           <h4 className="text-sm font-semibold uppercase tracking-wider text-emerald-300">Crop Categories</h4>
           <ul className="mt-3 space-y-2 text-sm text-emerald-100/80">
             <li><Link href="/batches?category=Fruit" className="hover:text-white">Seasonal Fruits</Link></li>
-            <li><Link href="/batches?category=Rice+%26+Grain" className="hover:text-white">Aromatic Rice & Grain</Link></li>
-            <li><Link href="/batches?category=Honey+%26+Dairy" className="hover:text-white">Sundarbans Honey & Dairy</Link></li>
+            <li><Link href="/batches?category=Honey+%26+Dairy" className="hover:text-white">Honey, Ghee &amp; Patali Gur</Link></li>
+            <li><Link href="/batches?category=Spice" className="hover:text-white">Pure Spices &amp; Mustard Oil</Link></li>
+            <li><Link href="/batches?category=Rice+%26+Grain" className="hover:text-white">Aromatic Rice &amp; Grain</Link></li>
             <li><Link href="/batches?category=Fish" className="hover:text-white">Fresh River Fish</Link></li>
+            <li><Link href="/batches?category=Vegetable" className="hover:text-white">Fresh Vegetables</Link></li>
           </ul>
         </div>
 

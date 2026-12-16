@@ -235,7 +235,7 @@ export default function BatchDetailPage() {
               <div className="overflow-hidden rounded-2xl border border-emerald-950/10 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
                 <div className="relative aspect-[16/10] w-full overflow-hidden bg-emerald-50 dark:bg-slate-800">
                   <img
-                    src={batch.image || "https://images.unsplash.com/photo-1553279768-865429fa0078?w=900&q=80"}
+                    src={batch.image || "/crops/himsagar-mango.jpg"}
                     alt={batch.title}
                     className="h-full w-full object-cover"
                   />

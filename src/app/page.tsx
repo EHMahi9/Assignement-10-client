@@ -46,11 +46,20 @@ const HOW_IT_WORKS = [
   },
 ];
 
+const CATEGORY_SHOWCASE = [
+  { label: "Honey & Dairy", note: "Mustard Honey, Ghee & Patali Gur", category: "Honey & Dairy", image: "/crops/mustard-honey.jpg" },
+  { label: "Seasonal Fruits", note: "Himsagar Mango, Lychee & Dates", category: "Fruit", image: "/crops/dinajpur-lychee.jpg" },
+  { label: "Spices & Oils", note: "Mustard Oil, Halud & Kalojira", category: "Spice", image: "/crops/turmeric-powder.jpg" },
+  { label: "Rice & Grain", note: "Chinigura Rice & Chia Seeds", category: "Rice & Grain", image: "/crops/aromatic-rice.jpg" },
+  { label: "River Fish", note: "Padma Hilsa, Rohu & Bagda", category: "Fish", image: "/crops/padma-hilsa.jpg" },
+  { label: "Fresh Vegetables", note: "Tomato, Bogura Carrot & Potato", category: "Vegetable", image: "/crops/fresh-tomato.jpg" },
+];
+
 const TOP_DISTRICTS = [
-  { name: "Rajshahi", specialty: "Himsagar & Langra Mango" },
+  { name: "Rajshahi", specialty: "Himsagar Mango & Honey" },
   { name: "Dinajpur", specialty: "Bombai Lychee & Chinigura Rice" },
-  { name: "Satkhira", specialty: "Sundarbans Raw Honey" },
-  { name: "Sylhet", specialty: "Haor Fresh Fish & Citrus" },
+  { name: "Satkhira", specialty: "Sundarbans Honey & Tiger Prawn" },
+  { name: "Bogura", specialty: "Mustard Oil, Carrot & Red Chilli" },
 ];
 
 export default function HomePage() {
@@ -118,12 +127,66 @@ export default function HomePage() {
             >
               <div className="overflow-hidden rounded-3xl border border-emerald-400/20 bg-emerald-900/40 p-2 shadow-2xl">
                 <img
-                  src="https://images.unsplash.com/photo-1553279768-865429fa0078?w=900&q=80"
+                  src="/crops/himsagar-mango.jpg"
                   alt="Fresh seasonal mangoes ready for harvest"
                   className="aspect-[4/3] w-full rounded-2xl object-cover"
                 />
               </div>
             </motion.div>
+          </div>
+        </section>
+
+        {/* Purity & Trust Promise Strip */}
+        <section className="border-b border-emerald-950/10 bg-white dark:border-slate-800 dark:bg-slate-900">
+          <div className="mx-auto grid max-w-6xl grid-cols-2 gap-4 px-4 py-6 lg:grid-cols-4">
+            {[
+              { icon: <ShieldCheck className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />, label: t.trustPure },
+              { icon: <MapPin className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />, label: t.trustDirect },
+              { icon: <CreditCard className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />, label: t.trustSecure },
+              { icon: <Truck className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />, label: t.trustDispatch },
+            ].map((badge) => (
+              <div
+                key={badge.label}
+                className="flex items-center gap-3 rounded-xl border border-emerald-950/10 bg-stone-50 px-3.5 py-2.5 dark:border-slate-800 dark:bg-slate-950"
+              >
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-emerald-100 dark:bg-emerald-950">
+                  {badge.icon}
+                </span>
+                <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">{badge.label}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Shop By Harvest Category */}
+        <section className="mx-auto max-w-6xl px-4 pt-12">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 className="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+                {t.catHeading}
+              </h2>
+              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">{t.catSub}</p>
+            </div>
+          </div>
+
+          <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+            {CATEGORY_SHOWCASE.map((cat) => (
+              <Link
+                key={cat.category}
+                href={`/batches?category=${encodeURIComponent(cat.category)}`}
+                className="group overflow-hidden rounded-2xl border border-emerald-950/10 bg-white p-3 text-center shadow-sm transition-all hover:-translate-y-1 hover:border-emerald-600 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-emerald-500"
+              >
+                <div className="mx-auto aspect-square w-full overflow-hidden rounded-xl bg-emerald-50 dark:bg-slate-800">
+                  <img
+                    src={cat.image}
+                    alt={cat.label}
+                    className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
+                </div>
+                <h3 className="mt-2.5 text-sm font-bold text-slate-900 dark:text-white">{cat.label}</h3>
+                <p className="mt-0.5 line-clamp-1 text-[11px] text-slate-500 dark:text-slate-400">{cat.note}</p>
+              </Link>
+            ))}
           </div>
         </section>
 

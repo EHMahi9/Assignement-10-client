@@ -24,7 +24,7 @@ export function BatchCard({ batch, index = 0 }: { batch: Batch; index?: number }
     >
       <div className="relative aspect-[16/10] w-full overflow-hidden bg-emerald-50 dark:bg-slate-800">
         <img
-          src={batch.image || "https://images.unsplash.com/photo-1553279768-865429fa0078?w=800&q=80"}
+          src={batch.image || "/crops/himsagar-mango.jpg"}
           alt={batch.title}
           className="h-full w-full object-cover"
         />
