@@ -17,7 +17,7 @@ export function Footer() {
           </p>
           <div className="mt-4 flex items-center gap-3">
             <a
-              href="https://x.com"
+              href="https://x.com/e_h_mahi"
               target="_blank"
               rel="noreferrer"
               aria-label="X"

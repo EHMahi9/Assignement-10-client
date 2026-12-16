@@ -56,10 +56,17 @@ function LoginForm() {
   }
 
   async function handleGoogleLogin() {
-    await authClient.signIn.social({
-      provider: "google",
-      callbackURL: redirect || "/dashboard/user",
-    });
+    try {
+      const res = await authClient.signIn.social({
+        provider: "google",
+        callbackURL: redirect || "/dashboard/user",
+      });
+      if (res?.error) {
+        toast.error(res.error.message || "Google sign-in failed.");
+      }
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Could not connect to Google sign-in.");
+    }
   }
 
   return (
