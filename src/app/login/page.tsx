@@ -1,85 +1,142 @@
-'use client';
+"use client";
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
-import Link from 'next/link';
-import { apiFetch, setAuthToken } from '@/lib/api';
-import { Button } from '@/components/ui/button';
+import { Suspense, useEffect, useState } from "react";
+import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
+import { toast } from "sonner";
+import { authClient, getDashboardPath, syncJwtFromSession } from "@/lib/auth-client";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
 
-export default function LoginPage() {
+function LoginForm() {
   const router = useRouter();
-  const [isRegister, setIsRegister] = useState(false);
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(false);
+  const searchParams = useSearchParams();
+  const redirect = searchParams.get("redirect");
+  const { data: session, isPending } = authClient.useSession();
 
-  async function handleSubmit(e: React.FormEvent) {
-    e.preventDefault();
-    setError(null);
-    setLoading(true);
-    try {
-      const endpoint = isRegister ? '/api/auth/register' : '/api/auth/login';
-      const payload = isRegister ? { name, email, password } : { email, password };
-      const res = await apiFetch<{ success: boolean; token: string }>(endpoint, {
-        method: 'POST',
-        body: JSON.stringify(payload),
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    if (!isPending && session?.user) {
+      syncJwtFromSession().then(({ user }) => {
+        router.replace(redirect || getDashboardPath(user?.role));
       });
-      setAuthToken(res.token);
-      router.push('/');
+    }
+  }, [isPending, session?.user, redirect, router]);
+
+  async function handleLogin(e: React.FormEvent) {
+    e.preventDefault();
+    if (!email.trim() || !password) {
+      toast.error("Please enter both email and password.");
+      return;
+    }
+
+    setSubmitting(true);
+    try {
+      const result = await authClient.signIn.email({
+        email: email.trim(),
+        password,
+      });
+
+      if (result.error) {
+        toast.error(result.error.message || "Invalid email or password.");
+        return;
+      }
+
+      const { user } = await syncJwtFromSession();
+      toast.success("Welcome back to KrishiHaat!");
+      router.push(redirect || getDashboardPath(user?.role));
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Authentication failed');
+      toast.error(err instanceof Error ? err.message : "Login failed.");
     } finally {
-      setLoading(false);
+      setSubmitting(false);
     }
   }
 
+  async function handleGoogleLogin() {
+    await authClient.signIn.social({
+      provider: "google",
+      callbackURL: redirect || "/dashboard/user",
+    });
+  }
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
-      <div className="w-full max-w-md rounded-xl border bg-white p-6 shadow-sm">
-        <h1 className="text-xl font-bold">{isRegister ? 'Create Account' : 'Passenger Login'}</h1>
-        <form onSubmit={handleSubmit} className="mt-4 space-y-3">
-          {isRegister && (
-            <input
-              type="text"
-              placeholder="Full Name"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              required
-              className="w-full rounded-md border px-3 py-2 text-sm"
-            />
-          )}
+    <div className="mx-auto w-full max-w-md rounded-2xl border border-emerald-950/10 bg-white p-7 shadow-sm">
+      <h1 className="text-2xl font-extrabold text-slate-900">Sign In to KrishiHaat</h1>
+      <p className="mt-1 text-sm text-slate-500">
+        Access your orders, batches, or platform controls.
+      </p>
+
+      <form onSubmit={handleLogin} className="mt-6 space-y-4">
+        <div>
+          <label className="text-xs font-semibold text-slate-700">Email</label>
           <input
             type="email"
-            placeholder="Email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
+            placeholder="mahi@krishihaat.com"
             required
-            className="w-full rounded-md border px-3 py-2 text-sm"
+            className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none"
           />
+        </div>
+
+        <div>
+          <label className="text-xs font-semibold text-slate-700">Password</label>
           <input
             type="password"
-            placeholder="Password (min 6 chars)"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
+            placeholder="••••••••"
             required
-            className="w-full rounded-md border px-3 py-2 text-sm"
+            className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none"
           />
-          {error && <p className="text-sm text-red-600">{error}</p>}
-          <Button type="submit" className="w-full" disabled={loading}>
-            {loading ? 'Please wait...' : isRegister ? 'Register' : 'Login'}
-          </Button>
-        </form>
-        <div className="mt-4 flex items-center justify-between text-sm text-slate-600">
-          <button type="button" onClick={() => setIsRegister(!isRegister)} className="underline">
-            {isRegister ? 'Already have an account? Login' : 'Need an account? Register'}
-          </button>
-          <Link href="/" className="underline">
-            Home
-          </Link>
         </div>
+
+        <button
+          type="submit"
+          disabled={submitting}
+          className="w-full rounded-xl bg-emerald-700 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800 disabled:opacity-60"
+        >
+          {submitting ? "Signing in..." : "Login"}
+        </button>
+      </form>
+
+      <div className="my-5 flex items-center gap-3 text-xs text-slate-400">
+        <div className="h-px flex-1 bg-slate-200" />
+        <span>OR</span>
+        <div className="h-px flex-1 bg-slate-200" />
       </div>
+
+      <button
+        type="button"
+        onClick={handleGoogleLogin}
+        className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+      >
+        Continue with Google
+      </button>
+
+      <p className="mt-5 text-center text-sm text-slate-600">
+        New to KrishiHaat?{" "}
+        <Link href="/register" className="font-semibold text-emerald-700 hover:underline">
+          Create an account
+        </Link>
+      </p>
+    </div>
+  );
+}
+
+export default function LoginPage() {
+  return (
+    <div className="flex min-h-screen flex-col bg-stone-50">
+      <Navbar />
+      <main className="flex flex-1 items-center justify-center px-4 py-12">
+        <Suspense fallback={<div className="h-96 w-full max-w-md animate-pulse rounded-2xl bg-slate-200" />}>
+          <LoginForm />
+        </Suspense>
+      </main>
+      <Footer />
     </div>
   );
 }
