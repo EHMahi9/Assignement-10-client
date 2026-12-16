@@ -1,192 +1,246 @@
-'use client';
+"use client";
 
-import { useEffect, useState } from 'react';
-import Link from 'next/link';
-import { apiFetch, getAuthToken, clearAuthToken } from '@/lib/api';
-import { Button } from '@/components/ui/button';
-import { SupportChat } from '@/components/SupportChat';
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { motion } from "framer-motion";
+import {
+  ArrowRight,
+  CheckCircle2,
+  CreditCard,
+  MapPin,
+  PackageCheck,
+  ShieldCheck,
+  Sprout,
+  Truck,
+} from "lucide-react";
+import { apiFetch, type Batch } from "@/lib/api";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
+import { BatchCard } from "@/components/BatchCard";
 
-interface TrainClass {
-  type: string;
-  fare: number;
-  totalSeats: number;
-}
+const HOW_IT_WORKS = [
+  {
+    step: "01",
+    title: "Choose a Harvest",
+    desc: "Browse upcoming harvest batches posted by verified farmer groups across Bangladesh.",
+    icon: <Sprout className="h-5 w-5 text-emerald-700" />,
+  },
+  {
+    step: "02",
+    title: "Pre-order in kg",
+    desc: "Pick the exact kilograms you want above the minimum order limit before picking day.",
+    icon: <PackageCheck className="h-5 w-5 text-emerald-700" />,
+  },
+  {
+    step: "03",
+    title: "Pay Securely",
+    desc: "Complete your BDT payment online via SSLCommerz using bKash, Nagad, or cards.",
+    icon: <CreditCard className="h-5 w-5 text-emerald-700" />,
+  },
+  {
+    step: "04",
+    title: "Get It Delivered",
+    desc: "Once harvested and dispatched, track your fresh batch straight to your doorstep.",
+    icon: <Truck className="h-5 w-5 text-emerald-700" />,
+  },
+];
 
-interface Train {
-  _id: string;
-  name: string;
-  trainNumber: string;
-  from: string;
-  to: string;
-  departureTime: string;
-  arrivalTime: string;
-  duration: string;
-  classes: TrainClass[];
-}
+const TOP_DISTRICTS = [
+  { name: "Rajshahi", specialty: "Himsagar & Langra Mango" },
+  { name: "Dinajpur", specialty: "Bombai Lychee & Chinigura Rice" },
+  { name: "Satkhira", specialty: "Sundarbans Raw Honey" },
+  { name: "Sylhet", specialty: "Haor Fresh Fish & Citrus" },
+];
 
 export default function HomePage() {
-  const [from, setFrom] = useState('');
-  const [to, setTo] = useState('');
-  const [journeyDate, setJourneyDate] = useState('');
-  const [trains, setTrains] = useState<Train[]>([]);
+  const [batches, setBatches] = useState<Batch[]>([]);
   const [loading, setLoading] = useState(true);
-  const [bookingStatus, setBookingStatus] = useState<string | null>(null);
-  const [loggedIn, setLoggedIn] = useState(false);
 
   useEffect(() => {
-    setJourneyDate(new Date().toISOString().split('T')[0]);
-    setLoggedIn(Boolean(getAuthToken()));
-    fetchTrains();
+    apiFetch<{ success: boolean; batches: Batch[] }>("/api/batches?status=open&availableOnly=true&limit=6")
+      .then((res) => {
+        setBatches((res.batches || []).slice(0, 6));
+      })
+      .catch(() => setBatches([]))
+      .finally(() => setLoading(false));
   }, []);
 
-  async function fetchTrains(e?: React.FormEvent) {
-    if (e) e.preventDefault();
-    setLoading(true);
-    try {
-      const params = new URLSearchParams();
-      if (from) params.set('from', from);
-      if (to) params.set('to', to);
-      const res = await apiFetch<{ success: boolean; data: Train[] }>(`/api/trains?${params.toString()}`);
-      setTrains(res.data || []);
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setLoading(false);
-    }
-  }
-
-  async function handleBook(train: Train, seatClass: string) {
-    if (!getAuthToken()) {
-      setBookingStatus('Please login first to book a ticket.');
-      return;
-    }
-    setBookingStatus('Initializing SSLCommerz payment...');
-    try {
-      const seatCode = `${seatClass.slice(0, 2)}-${Math.floor(1 + Math.random() * 40)}`;
-      const res = await apiFetch<{ success: boolean; gatewayUrl: string }>('/api/payments/init', {
-        method: 'POST',
-        body: JSON.stringify({
-          trainId: train._id,
-          seatClass,
-          seats: [seatCode],
-          journeyDate,
-        }),
-      });
-      if (res.gatewayUrl) {
-        window.location.href = res.gatewayUrl;
-      }
-    } catch (err) {
-      setBookingStatus(err instanceof Error ? err.message : 'Booking failed');
-    }
-  }
-
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      <header className="border-b bg-white">
-        <div className="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
-          <Link href="/" className="text-xl font-bold tracking-tight text-emerald-700">
-            RailSheba Blueprint
-          </Link>
-          <nav className="flex items-center gap-3">
-            <Link href="/bookings" className="text-sm font-medium text-slate-600 hover:text-slate-900">
-              My Bookings
+    <div className="flex min-h-screen flex-col bg-stone-50">
+      <Navbar />
+
+      <main className="flex-1">
+        {/* Hero Section */}
+        <section className="relative overflow-hidden bg-gradient-to-br from-emerald-950 via-emerald-900 to-emerald-800 py-20 text-white">
+          <div className="mx-auto grid max-w-6xl items-center gap-10 px-4 lg:grid-cols-2">
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45 }}
+            >
+              <span className="inline-flex items-center gap-2 rounded-full bg-emerald-800/80 px-3.5 py-1 text-xs font-semibold text-emerald-200 ring-1 ring-emerald-400/30">
+                <ShieldCheck className="h-3.5 w-3.5 text-amber-300" />
+                Zero Middlemen • Verified Bangladeshi Farms
+              </span>
+
+              <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+                Pre-order This Season&apos;s Harvest, Straight From the Farmer
+              </h1>
+
+              <p className="mt-4 max-w-xl text-base leading-relaxed text-emerald-100/90">
+                Reserve traceable Rajshahi mangoes, Dinajpur lychees, aromatic Chinigura rice, and Sundarbans honey before harvest day—at a fair price for both grower and buyer.
+              </p>
+
+              <div className="mt-8 flex flex-wrap gap-3.5">
+                <Link
+                  href="/batches"
+                  className="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-6 py-3 text-sm font-bold text-emerald-950 shadow-sm transition-colors hover:bg-amber-300"
+                >
+                  Browse Harvests
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+                <Link
+                  href="/register"
+                  className="inline-flex items-center gap-2 rounded-xl border border-emerald-300/40 bg-emerald-800/40 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-emerald-800"
+                >
+                  Sell Your Harvest
+                </Link>
+              </div>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, delay: 0.1 }}
+              className="relative hidden lg:block"
+            >
+              <div className="overflow-hidden rounded-3xl border border-emerald-400/20 bg-emerald-900/40 p-2 shadow-2xl">
+                <img
+                  src="https://images.unsplash.com/photo-1553279768-865429fa0078?w=900&q=80"
+                  alt="Fresh seasonal mangoes ready for harvest"
+                  className="aspect-[4/3] w-full rounded-2xl object-cover"
+                />
+              </div>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* Open Harvest Batches */}
+        <section className="mx-auto max-w-6xl px-4 py-16">
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <div>
+              <h2 className="text-3xl font-extrabold tracking-tight text-slate-900">
+                Open Harvest Batches
+              </h2>
+              <p className="mt-1.5 text-sm text-slate-600">
+                Latest upcoming harvests ready for direct pre-order.
+              </p>
+            </div>
+            <Link
+              href="/batches"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 hover:text-emerald-800"
+            >
+              View all batches
+              <ArrowRight className="h-4 w-4" />
             </Link>
-            {loggedIn ? (
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => {
-                  clearAuthToken();
-                  setLoggedIn(false);
-                }}
-              >
-                Logout
-              </Button>
-            ) : (
-              <Link href="/login">
-                <Button size="sm">Login</Button>
-              </Link>
-            )}
-          </nav>
-        </div>
-      </header>
+          </div>
 
-      <main className="mx-auto max-w-5xl px-4 py-8">
-        <section className="rounded-xl border bg-white p-6 shadow-sm">
-          <h1 className="text-2xl font-bold">Search Trains</h1>
-          <p className="mt-1 text-sm text-slate-500">
-            Find routes, select a seat class, and pay securely via SSLCommerz.
-          </p>
-
-          <form onSubmit={fetchTrains} className="mt-4 grid gap-3 sm:grid-cols-4">
-            <input
-              type="text"
-              placeholder="From (e.g. Dhaka)"
-              value={from}
-              onChange={(e) => setFrom(e.target.value)}
-              className="rounded-md border px-3 py-2 text-sm"
-            />
-            <input
-              type="text"
-              placeholder="To (e.g. Chattogram)"
-              value={to}
-              onChange={(e) => setTo(e.target.value)}
-              className="rounded-md border px-3 py-2 text-sm"
-            />
-            <input
-              type="date"
-              value={journeyDate}
-              onChange={(e) => setJourneyDate(e.target.value)}
-              className="rounded-md border px-3 py-2 text-sm"
-            />
-            <Button type="submit">Search Trains</Button>
-          </form>
-
-          {bookingStatus && (
-            <p className="mt-3 rounded-md bg-emerald-50 px-3 py-2 text-sm text-emerald-800">
-              {bookingStatus}
-            </p>
+          {loading ? (
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {[...Array(6)].map((_, idx) => (
+                <div key={idx} className="h-80 animate-pulse rounded-2xl bg-slate-200/70" />
+              ))}
+            </div>
+          ) : batches.length === 0 ? (
+            <div className="mt-8 rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
+              <p className="text-sm font-medium text-slate-600">
+                No open harvest batches are available right now. Check back soon!
+              </p>
+            </div>
+          ) : (
+            <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {batches.map((batch, idx) => (
+                <BatchCard key={batch._id} batch={batch} index={idx} />
+              ))}
+            </div>
           )}
         </section>
 
-        <section className="mt-6 space-y-4">
-          {loading ? (
-            <p className="text-sm text-slate-500">Loading trains...</p>
-          ) : trains.length === 0 ? (
-            <p className="text-sm text-slate-500">No trains found for this route.</p>
-          ) : (
-            trains.map((train) => (
-              <div key={train._id} className="rounded-xl border bg-white p-5 shadow-sm">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <h2 className="text-lg font-semibold">
-                      {train.name} <span className="text-sm font-normal text-slate-500">#{train.trainNumber}</span>
-                    </h2>
-                    <p className="text-sm text-slate-600">
-                      {train.from} ({train.departureTime}) → {train.to} ({train.arrivalTime}) • {train.duration}
-                    </p>
-                  </div>
-                </div>
+        {/* How KrishiHaat Works */}
+        <section className="border-y border-emerald-950/10 bg-white py-16">
+          <div className="mx-auto max-w-6xl px-4">
+            <div className="text-center">
+              <h2 className="text-3xl font-extrabold tracking-tight text-slate-900">
+                How KrishiHaat Works
+              </h2>
+              <p className="mt-2 text-sm text-slate-600">
+                Four transparent steps from the orchard to your kitchen.
+              </p>
+            </div>
 
-                <div className="mt-4 grid gap-3 sm:grid-cols-3">
-                  {train.classes.map((cls) => (
-                    <div key={cls.type} className="flex items-center justify-between rounded-lg border p-3">
-                      <div>
-                        <p className="text-sm font-semibold">{cls.type}</p>
-                        <p className="text-xs text-slate-500">৳{cls.fare} • {cls.totalSeats} seats</p>
-                      </div>
-                      <Button size="sm" onClick={() => handleBook(train, cls.type)}>
-                        Book
-                      </Button>
-                    </div>
-                  ))}
+            <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+              {HOW_IT_WORKS.map((item) => (
+                <div key={item.step} className="rounded-2xl border border-slate-100 bg-stone-50 p-6">
+                  <div className="flex items-center justify-between">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100">
+                      {item.icon}
+                    </span>
+                    <span className="text-xs font-extrabold text-emerald-700/50">{item.step}</span>
+                  </div>
+                  <h3 className="mt-4 text-base font-bold text-slate-900">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.desc}</p>
                 </div>
-              </div>
-            ))
-          )}
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Top Districts & Why Buy Direct */}
+        <section className="mx-auto max-w-6xl px-4 py-16">
+          <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
+            <div>
+              <h2 className="text-3xl font-extrabold tracking-tight text-slate-900">
+                Why Buy Direct From Verified Farmers?
+              </h2>
+              <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                Traditional supply chains pass seasonal produce through multiple middlemen, delaying delivery and raising prices. KrishiHaat lets you trace every kilogram back to an admin-verified cooperative.
+              </p>
+              <ul className="mt-6 space-y-3 text-sm text-slate-700">
+                <li className="flex items-center gap-2.5">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-700" />
+                  <span>100% admin-verified farmer cooperatives & origin districts</span>
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-700" />
+                  <span>Real-time batch capacity protection so orders never oversell</span>
+                </li>
+                <li className="flex items-center gap-2.5">
+                  <CheckCircle2 className="h-4 w-4 text-emerald-700" />
+                  <span>Automatic Refund Pending protection if weather disrupts a harvest</span>
+                </li>
+              </ul>
+            </div>
+
+            <div className="grid gap-4 sm:grid-cols-2">
+              {TOP_DISTRICTS.map((d) => (
+                <Link
+                  key={d.name}
+                  href={`/batches?district=${encodeURIComponent(d.name)}`}
+                  className="rounded-2xl border border-emerald-950/10 bg-white p-5 shadow-sm transition-colors hover:border-emerald-600"
+                >
+                  <div className="flex items-center gap-2 text-emerald-700">
+                    <MapPin className="h-4 w-4" />
+                    <h3 className="font-bold text-slate-900">{d.name}</h3>
+                  </div>
+                  <p className="mt-1.5 text-xs text-slate-600">{d.specialty}</p>
+                </Link>
+              ))}
+            </div>
+          </div>
         </section>
       </main>
-      <SupportChat />
+
+      <Footer />
     </div>
   );
 }
