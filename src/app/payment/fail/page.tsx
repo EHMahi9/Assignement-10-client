@@ -5,13 +5,13 @@ import { Footer } from "@/components/Footer";
 
 export default function PaymentFailPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-stone-50">
+    <div className="flex min-h-screen flex-col bg-stone-50 dark:bg-slate-950">
       <Navbar />
       <main className="flex flex-1 items-center justify-center px-4 py-12">
-        <div className="w-full max-w-md rounded-2xl border border-rose-200 bg-white p-8 text-center shadow-sm">
-          <XCircle className="mx-auto h-12 w-12 text-rose-600" />
-          <h1 className="mt-4 text-2xl font-extrabold text-slate-900">Payment Failed</h1>
-          <p className="mt-2 text-sm text-slate-600">
+        <div className="w-full max-w-md rounded-2xl border border-rose-200 bg-white p-8 text-center shadow-sm dark:border-rose-900/50 dark:bg-slate-900">
+          <XCircle className="mx-auto h-12 w-12 text-rose-600 dark:text-rose-400" />
+          <h1 className="mt-4 text-2xl font-extrabold text-slate-900 dark:text-white">Payment Failed</h1>
+          <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
             Nothing was charged for this attempt. You can return to the harvest batches and try again.
           </p>
           <Link

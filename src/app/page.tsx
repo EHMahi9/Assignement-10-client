@@ -66,7 +66,7 @@ export default function HomePage() {
   }, []);
 
   return (
-    <div className="flex min-h-screen flex-col bg-stone-50">
+    <div className="flex min-h-screen flex-col bg-stone-50 transition-colors dark:bg-slate-950">
       <Navbar />
 
       <main className="flex-1">
@@ -129,16 +129,16 @@ export default function HomePage() {
         <section className="mx-auto max-w-6xl px-4 py-16">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
-              <h2 className="text-3xl font-extrabold tracking-tight text-slate-900">
+              <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
                 Open Harvest Batches
               </h2>
-              <p className="mt-1.5 text-sm text-slate-600">
+              <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
                 Latest upcoming harvests ready for direct pre-order.
               </p>
             </div>
             <Link
               href="/batches"
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 hover:text-emerald-800"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 hover:text-emerald-800 dark:text-emerald-400"
             >
               View all batches
               <ArrowRight className="h-4 w-4" />
@@ -148,12 +148,12 @@ export default function HomePage() {
           {loading ? (
             <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {[...Array(6)].map((_, idx) => (
-                <div key={idx} className="h-80 animate-pulse rounded-2xl bg-slate-200/70" />
+                <div key={idx} className="h-80 animate-pulse rounded-2xl bg-slate-200/70 dark:bg-slate-800" />
               ))}
             </div>
           ) : batches.length === 0 ? (
-            <div className="mt-8 rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
-              <p className="text-sm font-medium text-slate-600">
+            <div className="mt-8 rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center dark:border-slate-700 dark:bg-slate-900">
+              <p className="text-sm font-medium text-slate-600 dark:text-slate-400">
                 No open harvest batches are available right now. Check back soon!
               </p>
             </div>
@@ -167,28 +167,28 @@ export default function HomePage() {
         </section>
 
         {/* How KrishiHaat Works */}
-        <section className="border-y border-emerald-950/10 bg-white py-16">
+        <section className="border-y border-emerald-950/10 bg-white py-16 dark:border-slate-800 dark:bg-slate-900/50">
           <div className="mx-auto max-w-6xl px-4">
             <div className="text-center">
-              <h2 className="text-3xl font-extrabold tracking-tight text-slate-900">
+              <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
                 How KrishiHaat Works
               </h2>
-              <p className="mt-2 text-sm text-slate-600">
+              <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
                 Four transparent steps from the orchard to your kitchen.
               </p>
             </div>
 
             <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               {HOW_IT_WORKS.map((item) => (
-                <div key={item.step} className="rounded-2xl border border-slate-100 bg-stone-50 p-6">
+                <div key={item.step} className="rounded-2xl border border-slate-100 bg-stone-50 p-6 dark:border-slate-800 dark:bg-slate-900">
                   <div className="flex items-center justify-between">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 dark:bg-emerald-950">
                       {item.icon}
                     </span>
-                    <span className="text-xs font-extrabold text-emerald-700/50">{item.step}</span>
+                    <span className="text-xs font-extrabold text-emerald-700/50 dark:text-emerald-400/60">{item.step}</span>
                   </div>
-                  <h3 className="mt-4 text-base font-bold text-slate-900">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.desc}</p>
+                  <h3 className="mt-4 text-base font-bold text-slate-900 dark:text-white">{item.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{item.desc}</p>
                 </div>
               ))}
             </div>
@@ -199,23 +199,23 @@ export default function HomePage() {
         <section className="mx-auto max-w-6xl px-4 py-16">
           <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
             <div>
-              <h2 className="text-3xl font-extrabold tracking-tight text-slate-900">
+              <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
                 Why Buy Direct From Verified Farmers?
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-slate-600">
+              <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                 Traditional supply chains pass seasonal produce through multiple middlemen, delaying delivery and raising prices. KrishiHaat lets you trace every kilogram back to an admin-verified cooperative.
               </p>
-              <ul className="mt-6 space-y-3 text-sm text-slate-700">
+              <ul className="mt-6 space-y-3 text-sm text-slate-700 dark:text-slate-300">
                 <li className="flex items-center gap-2.5">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-700" />
+                  <CheckCircle2 className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
                   <span>100% admin-verified farmer cooperatives & origin districts</span>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-700" />
+                  <CheckCircle2 className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
                   <span>Real-time batch capacity protection so orders never oversell</span>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-700" />
+                  <CheckCircle2 className="h-4 w-4 text-emerald-700 dark:text-emerald-400" />
                   <span>Automatic Refund Pending protection if weather disrupts a harvest</span>
                 </li>
               </ul>
@@ -226,13 +226,13 @@ export default function HomePage() {
                 <Link
                   key={d.name}
                   href={`/batches?district=${encodeURIComponent(d.name)}`}
-                  className="rounded-2xl border border-emerald-950/10 bg-white p-5 shadow-sm transition-colors hover:border-emerald-600"
+                  className="rounded-2xl border border-emerald-950/10 bg-white p-5 shadow-sm transition-colors hover:border-emerald-600 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-emerald-500"
                 >
-                  <div className="flex items-center gap-2 text-emerald-700">
+                  <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400">
                     <MapPin className="h-4 w-4" />
-                    <h3 className="font-bold text-slate-900">{d.name}</h3>
+                    <h3 className="font-bold text-slate-900 dark:text-white">{d.name}</h3>
                   </div>
-                  <p className="mt-1.5 text-xs text-slate-600">{d.specialty}</p>
+                  <p className="mt-1.5 text-xs text-slate-600 dark:text-slate-400">{d.specialty}</p>
                 </Link>
               ))}
             </div>

@@ -77,7 +77,7 @@ export default function BatchDetailPage() {
 
   if (loading || sessionPending) {
     return (
-      <div className="flex min-h-screen flex-col bg-stone-50">
+      <div className="flex min-h-screen flex-col bg-stone-50 dark:bg-slate-950">
         <Navbar />
         <div className="flex flex-1 items-center justify-center">
           <div className="h-8 w-8 animate-spin rounded-full border-4 border-emerald-700 border-t-transparent" />
@@ -89,15 +89,15 @@ export default function BatchDetailPage() {
 
   if (notFoundState || !batch) {
     return (
-      <div className="flex min-h-screen flex-col bg-stone-50">
+      <div className="flex min-h-screen flex-col bg-stone-50 dark:bg-slate-950">
         <Navbar />
         <main className="flex flex-1 items-center justify-center px-4 py-16">
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center max-w-md w-full shadow-sm">
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-rose-50 text-rose-600">
+          <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center max-w-md w-full shadow-sm dark:border-slate-700 dark:bg-slate-900">
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-rose-50 text-rose-600 dark:bg-rose-950/50 dark:text-rose-400">
               <AlertCircle className="h-6 w-6" />
             </div>
-            <h2 className="mt-4 text-xl font-bold text-slate-900">Batch Not Found</h2>
-            <p className="mt-2 text-sm text-slate-600">
+            <h2 className="mt-4 text-xl font-bold text-slate-900 dark:text-white">Batch Not Found</h2>
+            <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
               The harvest batch you are looking for does not exist or has been removed.
             </p>
             <Link
@@ -186,14 +186,14 @@ export default function BatchDetailPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col bg-stone-50">
+    <div className="flex min-h-screen flex-col bg-stone-50 dark:bg-slate-950">
       <Navbar />
 
       <main className="flex-1 py-10">
         <div className="mx-auto max-w-6xl px-4">
           <Link
             href="/batches"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-emerald-800"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-emerald-800 dark:text-slate-400 dark:hover:text-emerald-400"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Batches
@@ -203,14 +203,14 @@ export default function BatchDetailPage() {
             {/* Left 2 columns: Batch Details */}
             <div className="lg:col-span-2 space-y-6">
               {/* Image & Title Card */}
-              <div className="overflow-hidden rounded-2xl border border-emerald-950/10 bg-white shadow-sm">
-                <div className="relative aspect-[16/10] w-full overflow-hidden bg-emerald-50">
+              <div className="overflow-hidden rounded-2xl border border-emerald-950/10 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-emerald-50 dark:bg-slate-800">
                   <img
                     src={batch.image || "https://images.unsplash.com/photo-1553279768-865429fa0078?w=900&q=80"}
                     alt={batch.title}
                     className="h-full w-full object-cover"
                   />
-                  <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-emerald-800 shadow-sm">
+                  <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-emerald-800 shadow-sm dark:bg-slate-900/90 dark:text-emerald-300">
                     {batch.category}
                   </span>
                   <span
@@ -223,34 +223,34 @@ export default function BatchDetailPage() {
                 </div>
 
                 <div className="p-6 sm:p-8">
-                  <div className="flex items-center gap-2 text-xs font-semibold text-emerald-700">
+                  <div className="flex items-center gap-2 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
                     <Sprout className="h-4 w-4" />
                     <span>{batch.cropName}</span>
                   </div>
 
-                  <h1 className="mt-2 text-2xl font-extrabold leading-tight text-slate-900 sm:text-3xl">
+                  <h1 className="mt-2 text-2xl font-extrabold leading-tight text-slate-900 dark:text-white sm:text-3xl">
                     {batch.title}
                   </h1>
 
-                  <p className="mt-4 text-sm leading-relaxed text-slate-600 whitespace-pre-line">
+                  <p className="mt-4 text-sm leading-relaxed text-slate-600 whitespace-pre-line dark:text-slate-300">
                     {batch.description}
                   </p>
 
                   {/* Progress bar */}
-                  <div className="mt-8 rounded-xl border border-slate-100 bg-stone-50 p-4">
-                    <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
+                  <div className="mt-8 rounded-xl border border-slate-100 bg-stone-50 p-4 dark:border-slate-800 dark:bg-slate-800/60">
+                    <div className="flex items-center justify-between text-xs font-semibold text-slate-700 dark:text-slate-200">
                       <span>Pre-ordered: {batch.totalKg - batch.availableKg} kg</span>
                       <span>Total Batch: {batch.totalKg} kg</span>
                     </div>
-                    <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-slate-200">
+                    <div className="mt-2 h-2.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
                       <div
                         className="h-full bg-emerald-600 transition-all duration-500"
                         style={{ width: `${progressPercent}%` }}
                       />
                     </div>
-                    <div className="mt-2 flex items-center justify-between text-xs text-slate-500">
+                    <div className="mt-2 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                       <span>Min Order: {batch.minOrderKg} kg</span>
-                      <span className="font-bold text-emerald-800">{batch.availableKg} kg left</span>
+                      <span className="font-bold text-emerald-800 dark:text-emerald-400">{batch.availableKg} kg left</span>
                     </div>
                   </div>
                 </div>
@@ -258,63 +258,63 @@ export default function BatchDetailPage() {
 
               {/* Specifications & Operator Summary */}
               <div className="grid gap-6 sm:grid-cols-2">
-                <div className="rounded-2xl border border-emerald-950/10 bg-white p-6 shadow-sm">
-                  <h3 className="text-base font-bold text-slate-900">Harvest Details</h3>
-                  <div className="mt-4 space-y-3 text-xs text-slate-600">
-                    <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                <div className="rounded-2xl border border-emerald-950/10 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                  <h3 className="text-base font-bold text-slate-900 dark:text-white">Harvest Details</h3>
+                  <div className="mt-4 space-y-3 text-xs text-slate-600 dark:text-slate-400">
+                    <div className="flex items-center justify-between border-b border-slate-100 pb-2.5 dark:border-slate-800">
                       <span className="flex items-center gap-2">
                         <MapPin className="h-4 w-4 text-slate-400" />
                         District
                       </span>
-                      <span className="font-semibold text-slate-900">{batch.district}</span>
+                      <span className="font-semibold text-slate-900 dark:text-white">{batch.district}</span>
                     </div>
-                    <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                    <div className="flex items-center justify-between border-b border-slate-100 pb-2.5 dark:border-slate-800">
                       <span className="flex items-center gap-2">
                         <Calendar className="h-4 w-4 text-slate-400" />
                         Harvest Date
                       </span>
-                      <span className="font-semibold text-slate-900">{harvestLabel}</span>
+                      <span className="font-semibold text-slate-900 dark:text-white">{harvestLabel}</span>
                     </div>
-                    <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                    <div className="flex items-center justify-between border-b border-slate-100 pb-2.5 dark:border-slate-800">
                       <span className="flex items-center gap-2">
                         <Package className="h-4 w-4 text-slate-400" />
                         Price per kg
                       </span>
-                      <span className="font-semibold text-emerald-800">৳{batch.pricePerKg}</span>
+                      <span className="font-semibold text-emerald-800 dark:text-emerald-400">৳{batch.pricePerKg}</span>
                     </div>
                     <div className="flex items-center justify-between pt-0.5">
                       <span className="flex items-center gap-2">
                         <Truck className="h-4 w-4 text-slate-400" />
                         Delivery Charge
                       </span>
-                      <span className="font-semibold text-slate-900">৳{batch.deliveryCharge}</span>
+                      <span className="font-semibold text-slate-900 dark:text-white">৳{batch.deliveryCharge}</span>
                     </div>
                   </div>
                 </div>
 
-                <div className="rounded-2xl border border-emerald-950/10 bg-white p-6 shadow-sm">
-                  <h3 className="text-base font-bold text-slate-900">Operator & Farm</h3>
-                  <div className="mt-4 space-y-3 text-xs text-slate-600">
-                    <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                <div className="rounded-2xl border border-emerald-950/10 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                  <h3 className="text-base font-bold text-slate-900 dark:text-white">Operator & Farm</h3>
+                  <div className="mt-4 space-y-3 text-xs text-slate-600 dark:text-slate-400">
+                    <div className="flex items-center justify-between border-b border-slate-100 pb-2.5 dark:border-slate-800">
                       <span className="flex items-center gap-2">
                         <Store className="h-4 w-4 text-slate-400" />
                         Farm Name
                       </span>
-                      <span className="font-semibold text-slate-900">{batch.farmName}</span>
+                      <span className="font-semibold text-slate-900 dark:text-white">{batch.farmName}</span>
                     </div>
-                    <div className="flex items-center justify-between border-b border-slate-100 pb-2.5">
+                    <div className="flex items-center justify-between border-b border-slate-100 pb-2.5 dark:border-slate-800">
                       <span className="flex items-center gap-2">
                         <ShieldCheck className="h-4 w-4 text-slate-400" />
                         Operator
                       </span>
-                      <span className="font-semibold text-slate-900">{batch.operatorName}</span>
+                      <span className="font-semibold text-slate-900 dark:text-white">{batch.operatorName}</span>
                     </div>
                     <div className="flex items-center justify-between pt-0.5">
                       <span className="flex items-center gap-2">
                         <MapPin className="h-4 w-4 text-slate-400" />
                         Location
                       </span>
-                      <span className="font-semibold text-slate-900">{batch.district}</span>
+                      <span className="font-semibold text-slate-900 dark:text-white">{batch.district}</span>
                     </div>
                   </div>
                 </div>
@@ -323,15 +323,15 @@ export default function BatchDetailPage() {
 
             {/* Right column: Pre-order Section / Form */}
             <div className="space-y-6">
-              <div className="sticky top-20 rounded-2xl border border-emerald-950/10 bg-white p-6 shadow-sm">
-                <h3 className="text-lg font-bold text-slate-900">Pre-order Harvest</h3>
-                <p className="mt-1 text-xs text-slate-600">
+              <div className="sticky top-20 rounded-2xl border border-emerald-950/10 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                <h3 className="text-lg font-bold text-slate-900 dark:text-white">Pre-order Harvest</h3>
+                <p className="mt-1 text-xs text-slate-600 dark:text-slate-400">
                   Secure your quantity before harvest day with online payment.
                 </p>
 
                 {!userLoggedIn ? (
                   <div className="mt-6 space-y-4">
-                    <div className="rounded-xl bg-amber-50 p-4 text-xs text-amber-800">
+                    <div className="rounded-xl bg-amber-50 p-4 text-xs text-amber-800 dark:bg-amber-950/50 dark:text-amber-300">
                       Please log in as a buyer to place a pre-order for this batch.
                     </div>
                     <Link
@@ -343,19 +343,19 @@ export default function BatchDetailPage() {
                   </div>
                 ) : role === "operator" || role === "admin" ? (
                   <div className="mt-6 space-y-4">
-                    <div className="rounded-xl bg-rose-50 p-4 text-xs text-rose-800">
+                    <div className="rounded-xl bg-rose-50 p-4 text-xs text-rose-800 dark:bg-rose-950/50 dark:text-rose-300">
                       Only buyers can place orders.
                     </div>
                     <button
                       disabled
-                      className="w-full rounded-xl bg-slate-100 py-3 text-center text-xs font-bold text-slate-400 cursor-not-allowed"
+                      className="w-full rounded-xl bg-slate-100 py-3 text-center text-xs font-bold text-slate-400 cursor-not-allowed dark:bg-slate-800"
                     >
                       Pre-order Unavailable
                     </button>
                   </div>
                 ) : isSoldOutOrClosed ? (
                   <div className="mt-6 space-y-4">
-                    <div className="rounded-xl bg-rose-50 p-4 text-xs text-rose-800 font-semibold">
+                    <div className="rounded-xl bg-rose-50 p-4 text-xs text-rose-800 font-semibold dark:bg-rose-950/50 dark:text-rose-300">
                       {soldOut
                         ? "Sold Out"
                         : harvestPassed
@@ -364,7 +364,7 @@ export default function BatchDetailPage() {
                     </div>
                     <button
                       disabled
-                      className="w-full rounded-xl bg-slate-100 py-3 text-center text-xs font-bold text-slate-400 cursor-not-allowed"
+                      className="w-full rounded-xl bg-slate-100 py-3 text-center text-xs font-bold text-slate-400 cursor-not-allowed dark:bg-slate-800"
                     >
                       Cannot Place Order
                     </button>
@@ -372,43 +372,43 @@ export default function BatchDetailPage() {
                 ) : (
                   <form onSubmit={handleOrderSubmit} className="mt-6 space-y-4">
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700">Buyer Name</label>
+                      <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">Buyer Name</label>
                       <input
                         type="text"
                         disabled
                         value={session?.user?.name || ""}
-                        className="mt-1 w-full rounded-xl border border-slate-200 bg-stone-100 py-2.5 px-3 text-xs text-slate-600 cursor-not-allowed"
+                        className="mt-1 w-full rounded-xl border border-slate-200 bg-stone-100 py-2.5 px-3 text-xs text-slate-600 cursor-not-allowed dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700">Buyer Email</label>
+                      <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">Buyer Email</label>
                       <input
                         type="email"
                         disabled
                         value={session?.user?.email || ""}
-                        className="mt-1 w-full rounded-xl border border-slate-200 bg-stone-100 py-2.5 px-3 text-xs text-slate-600 cursor-not-allowed"
+                        className="mt-1 w-full rounded-xl border border-slate-200 bg-stone-100 py-2.5 px-3 text-xs text-slate-600 cursor-not-allowed dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700">Phone Number *</label>
+                      <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">Phone Number *</label>
                       <input
                         type="tel"
                         required
                         value={phone}
                         onChange={(e) => setPhone(e.target.value)}
                         placeholder="e.g. 01700000000"
-                        className="mt-1 w-full rounded-xl border border-slate-200 bg-stone-50/50 py-2.5 px-3 text-xs text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none"
+                        className="mt-1 w-full rounded-xl border border-slate-200 bg-stone-50/50 py-2.5 px-3 text-xs text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700">Delivery District *</label>
+                      <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">Delivery District *</label>
                       <select
                         value={deliveryDistrict}
                         onChange={(e) => setDeliveryDistrict(e.target.value)}
-                        className="mt-1 w-full rounded-xl border border-slate-200 bg-stone-50/50 py-2.5 px-3 text-xs text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none"
+                        className="mt-1 w-full rounded-xl border border-slate-200 bg-stone-50/50 py-2.5 px-3 text-xs text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                       >
                         {BD_DISTRICTS.map((dist) => (
                           <option key={dist} value={dist}>
@@ -419,19 +419,19 @@ export default function BatchDetailPage() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700">Delivery Address *</label>
+                      <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">Delivery Address *</label>
                       <textarea
                         required
                         rows={2}
                         value={deliveryAddress}
                         onChange={(e) => setDeliveryAddress(e.target.value)}
                         placeholder="House/Street, Area, Thana..."
-                        className="mt-1 w-full rounded-xl border border-slate-200 bg-stone-50/50 py-2 px-3 text-xs text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none"
+                        className="mt-1 w-full rounded-xl border border-slate-200 bg-stone-50/50 py-2 px-3 text-xs text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-slate-700">
+                      <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
                         Quantity (kg) * <span className="text-slate-400 font-normal">(Min: {batch.minOrderKg} kg, Max: {batch.availableKg} kg)</span>
                       </label>
                       <input
@@ -442,21 +442,21 @@ export default function BatchDetailPage() {
                         required
                         value={quantityKg}
                         onChange={(e) => setQuantityKg(parseInt(e.target.value) || batch.minOrderKg)}
-                        className="mt-1 w-full rounded-xl border border-slate-200 bg-stone-50/50 py-2.5 px-3 text-xs text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none"
+                        className="mt-1 w-full rounded-xl border border-slate-200 bg-stone-50/50 py-2.5 px-3 text-xs text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                       />
                     </div>
 
                     {/* Live summary */}
-                    <div className="rounded-xl border border-emerald-950/10 bg-emerald-50/60 p-4 space-y-2 text-xs">
-                      <div className="flex justify-between text-slate-600">
+                    <div className="rounded-xl border border-emerald-950/10 bg-emerald-50/60 p-4 space-y-2 text-xs dark:border-emerald-900 dark:bg-emerald-950/40">
+                      <div className="flex justify-between text-slate-600 dark:text-slate-300">
                         <span>Quantity × Price:</span>
                         <span>{quantityKg} kg × ৳{batch.pricePerKg} = ৳{quantityKg * batch.pricePerKg}</span>
                       </div>
-                      <div className="flex justify-between text-slate-600">
+                      <div className="flex justify-between text-slate-600 dark:text-slate-300">
                         <span>Delivery Charge:</span>
                         <span>৳{batch.deliveryCharge}</span>
                       </div>
-                      <div className="flex justify-between border-t border-emerald-950/10 pt-2 font-extrabold text-emerald-950 text-sm">
+                      <div className="flex justify-between border-t border-emerald-950/10 pt-2 font-extrabold text-emerald-950 text-sm dark:border-emerald-900 dark:text-emerald-300">
                         <span>Total Amount:</span>
                         <span>৳{totalPrice}</span>
                       </div>

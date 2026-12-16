@@ -77,13 +77,13 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-stone-50">
+    <div className="flex min-h-screen flex-col bg-stone-50 dark:bg-slate-950">
       <Navbar />
 
       <main className="flex flex-1 items-center justify-center px-4 py-12">
-        <div className="w-full max-w-lg rounded-2xl border border-emerald-950/10 bg-white p-7 shadow-sm">
-          <h1 className="text-2xl font-extrabold text-slate-900">Join KrishiHaat</h1>
-          <p className="mt-1 text-sm text-slate-500">
+        <div className="w-full max-w-lg rounded-2xl border border-emerald-950/10 bg-white p-7 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+          <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">Join KrishiHaat</h1>
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
             Register as a Buyer to pre-order harvests or an Operator to list farm batches.
           </p>
 
@@ -94,8 +94,8 @@ export default function RegisterPage() {
                 onClick={() => setRole("user")}
                 className={`rounded-xl border px-3 py-2.5 text-sm font-semibold transition-colors ${
                   role === "user"
-                    ? "border-emerald-700 bg-emerald-50 text-emerald-800"
-                    : "border-slate-200 text-slate-600 hover:bg-slate-50"
+                    ? "border-emerald-700 bg-emerald-50 text-emerald-800 dark:border-emerald-500 dark:bg-emerald-950/60 dark:text-emerald-300"
+                    : "border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
                 }`}
               >
                 User (Buyer)
@@ -105,8 +105,8 @@ export default function RegisterPage() {
                 onClick={() => setRole("operator")}
                 className={`rounded-xl border px-3 py-2.5 text-sm font-semibold transition-colors ${
                   role === "operator"
-                    ? "border-emerald-700 bg-emerald-50 text-emerald-800"
-                    : "border-slate-200 text-slate-600 hover:bg-slate-50"
+                    ? "border-emerald-700 bg-emerald-50 text-emerald-800 dark:border-emerald-500 dark:bg-emerald-950/60 dark:text-emerald-300"
+                    : "border-slate-200 text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300 dark:hover:bg-slate-800"
                 }`}
               >
                 Operator (Farmer)
@@ -114,48 +114,48 @@ export default function RegisterPage() {
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-slate-700">Full Name</label>
+              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Full Name</label>
               <input
                 type="text"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Ebnul Hasan Mahi"
                 required
-                className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="text-xs font-semibold text-slate-700">Email</label>
+                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Email</label>
                 <input
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
                   required
-                  className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                 />
               </div>
               <div>
-                <label className="text-xs font-semibold text-slate-700">Phone</label>
+                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Phone</label>
                 <input
                   type="tel"
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="017XXXXXXXX"
                   required
-                  className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                 />
               </div>
             </div>
 
             <div>
-              <label className="text-xs font-semibold text-slate-700">District</label>
+              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">District</label>
               <select
                 value={district}
                 onChange={(e) => setDistrict(e.target.value)}
-                className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               >
                 {BD_DISTRICTS.map((d) => (
                   <option key={d} value={d}>
@@ -167,20 +167,20 @@ export default function RegisterPage() {
 
             {role === "operator" && (
               <div>
-                <label className="text-xs font-semibold text-slate-700">Farm / Group Name</label>
+                <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Farm / Group Name</label>
                 <input
                   type="text"
                   value={farmName}
                   onChange={(e) => setFarmName(e.target.value)}
                   placeholder="Barind Mango Growers"
                   required
-                  className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                 />
               </div>
             )}
 
             <div>
-              <label className="text-xs font-semibold text-slate-700">Password</label>
+              <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Password</label>
               <input
                 type="password"
                 value={password}
@@ -190,9 +190,9 @@ export default function RegisterPage() {
                 }}
                 placeholder="Min 6 chars, 1 uppercase, 1 lowercase"
                 required
-                className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
               />
-              {passwordError && <p className="mt-1 text-xs text-rose-600">{passwordError}</p>}
+              {passwordError && <p className="mt-1 text-xs text-rose-600 dark:text-rose-400">{passwordError}</p>}
             </div>
 
             <button
@@ -204,9 +204,9 @@ export default function RegisterPage() {
             </button>
           </form>
 
-          <p className="mt-5 text-center text-sm text-slate-600">
+          <p className="mt-5 text-center text-sm text-slate-600 dark:text-slate-400">
             Already registered?{" "}
-            <Link href="/login" className="font-semibold text-emerald-700 hover:underline">
+            <Link href="/login" className="font-semibold text-emerald-700 hover:underline dark:text-emerald-400">
               Sign in
             </Link>
           </p>

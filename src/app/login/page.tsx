@@ -70,34 +70,34 @@ function LoginForm() {
   }
 
   return (
-    <div className="mx-auto w-full max-w-md rounded-2xl border border-emerald-950/10 bg-white p-7 shadow-sm">
-      <h1 className="text-2xl font-extrabold text-slate-900">Sign In to KrishiHaat</h1>
-      <p className="mt-1 text-sm text-slate-500">
+    <div className="mx-auto w-full max-w-md rounded-2xl border border-emerald-950/10 bg-white p-7 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+      <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white">Sign In to KrishiHaat</h1>
+      <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
         Access your orders, batches, or platform controls.
       </p>
 
       <form onSubmit={handleLogin} className="mt-6 space-y-4">
         <div>
-          <label className="text-xs font-semibold text-slate-700">Email</label>
+          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Email</label>
           <input
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="mahi@krishihaat.com"
             required
-            className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none"
+            className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
           />
         </div>
 
         <div>
-          <label className="text-xs font-semibold text-slate-700">Password</label>
+          <label className="text-xs font-semibold text-slate-700 dark:text-slate-300">Password</label>
           <input
             type="password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             placeholder="••••••••"
             required
-            className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none"
+            className="mt-1 w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
           />
         </div>
 
@@ -111,22 +111,22 @@ function LoginForm() {
       </form>
 
       <div className="my-5 flex items-center gap-3 text-xs text-slate-400">
-        <div className="h-px flex-1 bg-slate-200" />
+        <div className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
         <span>OR</span>
-        <div className="h-px flex-1 bg-slate-200" />
+        <div className="h-px flex-1 bg-slate-200 dark:bg-slate-800" />
       </div>
 
       <button
         type="button"
         onClick={handleGoogleLogin}
-        className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+        className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700"
       >
         Continue with Google
       </button>
 
-      <p className="mt-5 text-center text-sm text-slate-600">
+      <p className="mt-5 text-center text-sm text-slate-600 dark:text-slate-400">
         New to KrishiHaat?{" "}
-        <Link href="/register" className="font-semibold text-emerald-700 hover:underline">
+        <Link href="/register" className="font-semibold text-emerald-700 hover:underline dark:text-emerald-400">
           Create an account
         </Link>
       </p>
@@ -136,10 +136,10 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-stone-50">
+    <div className="flex min-h-screen flex-col bg-stone-50 dark:bg-slate-950">
       <Navbar />
       <main className="flex flex-1 items-center justify-center px-4 py-12">
-        <Suspense fallback={<div className="h-96 w-full max-w-md animate-pulse rounded-2xl bg-slate-200" />}>
+        <Suspense fallback={<div className="h-96 w-full max-w-md animate-pulse rounded-2xl bg-slate-200 dark:bg-slate-800" />}>
           <LoginForm />
         </Suspense>
       </main>

@@ -46,14 +46,14 @@ export default function UserOrdersPage() {
     <DashboardShell allowedRoles={["user"]}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">My Orders</h1>
-          <p className="mt-1 text-sm text-slate-500">Track status updates from harvest to delivery.</p>
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">My Orders</h1>
+          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">Track status updates from harvest to delivery.</p>
         </div>
 
         <select
           value={filter}
           onChange={(e) => setFilter(e.target.value)}
-          className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium"
+          className="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm font-medium dark:border-slate-700 dark:bg-slate-800 dark:text-white"
         >
           <option value="all">All Statuses</option>
           <option value="confirmed">Confirmed</option>
@@ -65,15 +65,15 @@ export default function UserOrdersPage() {
       </div>
 
       {loading ? (
-        <div className="mt-6 h-48 animate-pulse rounded-2xl bg-slate-200" />
+        <div className="mt-6 h-48 animate-pulse rounded-2xl bg-slate-200 dark:bg-slate-800" />
       ) : orders.length === 0 ? (
-        <div className="mt-6 rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">
+        <div className="mt-6 rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400">
           No orders found for this filter.
         </div>
       ) : (
-        <div className="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <div className="mt-6 overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <table className="w-full text-left text-sm">
-            <thead className="border-b bg-slate-50 text-xs uppercase text-slate-500">
+            <thead className="border-b bg-slate-50 text-xs uppercase text-slate-500 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-400">
               <tr>
                 <th className="px-4 py-3">Batch</th>
                 <th className="px-4 py-3">Farm</th>
@@ -84,19 +84,19 @@ export default function UserOrdersPage() {
                 <th className="px-4 py-3">Payment</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
               {orders.map((o) => (
                 <tr key={o._id}>
-                  <td className="px-4 py-3 font-semibold text-slate-900">
+                  <td className="px-4 py-3 font-semibold text-slate-900 dark:text-white">
                     <div className="flex items-center gap-3">
                       <img src={o.image} alt={o.batchTitle} className="h-10 w-10 rounded-lg object-cover" />
                       <span>{o.batchTitle}</span>
                     </div>
                   </td>
-                  <td className="px-4 py-3 text-slate-600">{o.farmName}</td>
+                  <td className="px-4 py-3 text-slate-600 dark:text-slate-400">{o.farmName}</td>
                   <td className="px-4 py-3">{o.quantityKg} kg</td>
                   <td className="px-4 py-3 font-semibold">৳{o.totalAmount}</td>
-                  <td className="px-4 py-3 text-slate-600">
+                  <td className="px-4 py-3 text-slate-600 dark:text-slate-400">
                     {new Date(o.harvestDate).toLocaleDateString("en-GB")}
                   </td>
                   <td className="px-4 py-3">

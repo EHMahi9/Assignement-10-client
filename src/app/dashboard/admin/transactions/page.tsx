@@ -26,13 +26,13 @@ export default function AdminTransactionsPage() {
     <DashboardShell allowedRoles={["admin"]}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">Transactions</h1>
-          <p className="mt-1 text-sm text-emerald-700 font-semibold">
+          <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Transactions</h1>
+          <p className="mt-1 text-sm text-emerald-700 font-semibold dark:text-emerald-400">
             Total Valid Revenue: ৳{totalValidRevenue}
           </p>
         </div>
 
-        <select value={status} onChange={(e) => setStatus(e.target.value)} className="rounded-xl border bg-white px-3.5 py-2 text-sm">
+        <select value={status} onChange={(e) => setStatus(e.target.value)} className="rounded-xl border bg-white px-3.5 py-2 text-sm dark:border-slate-700 dark:bg-slate-800 dark:text-white">
           <option value="all">All Statuses</option>
           <option value="VALID">VALID</option>
           <option value="FAILED">FAILED</option>
@@ -40,9 +40,9 @@ export default function AdminTransactionsPage() {
         </select>
       </div>
 
-      <div className="mt-6 overflow-x-auto rounded-2xl border bg-white shadow-sm">
+      <div className="mt-6 overflow-x-auto rounded-2xl border bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
         <table className="w-full text-left text-sm">
-          <thead className="border-b bg-slate-50 text-xs uppercase text-slate-500">
+          <thead className="border-b bg-slate-50 text-xs uppercase text-slate-500 dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-400">
             <tr>
               <th className="px-4 py-3">Transaction ID</th>
               <th className="px-4 py-3">Buyer</th>
@@ -53,15 +53,15 @@ export default function AdminTransactionsPage() {
               <th className="px-4 py-3">Status</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100">
+          <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
             {payments.map((p) => (
               <tr key={p._id}>
                 <td className="px-4 py-3 font-mono text-xs">{p.tranId}</td>
-                <td className="px-4 py-3 text-slate-600">{p.buyerEmail}</td>
-                <td className="px-4 py-3 text-slate-600">{p.operatorEmail}</td>
-                <td className="px-4 py-3 font-semibold">{p.cropName}</td>
+                <td className="px-4 py-3 text-slate-600 dark:text-slate-400">{p.buyerEmail}</td>
+                <td className="px-4 py-3 text-slate-600 dark:text-slate-400">{p.operatorEmail}</td>
+                <td className="px-4 py-3 font-semibold dark:text-white">{p.cropName}</td>
                 <td className="px-4 py-3 font-semibold">৳{p.amount}</td>
-                <td className="px-4 py-3 text-slate-600">{p.cardType || "SSLCommerz"}</td>
+                <td className="px-4 py-3 text-slate-600 dark:text-slate-400">{p.cardType || "SSLCommerz"}</td>
                 <td className="px-4 py-3 font-semibold">{p.status}</td>
               </tr>
             ))}
