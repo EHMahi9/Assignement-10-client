@@ -17,7 +17,7 @@ export function HarvestAssistant() {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "bot",
-      text: "Salam! Ask me about seasonal harvests, open mango/rice batches, or storage tips.",
+      text: "Assalamu Alaikum! Ask me about seasonal harvests, open mango/rice batches, or storage tips.",
     },
   ]);
 
