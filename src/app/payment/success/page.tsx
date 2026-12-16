@@ -3,8 +3,9 @@
 import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { AlertTriangle, CheckCircle2, XCircle } from "lucide-react";
+import { AlertTriangle, CheckCircle2, FileDown, XCircle } from "lucide-react";
 import { apiFetch, type Order } from "@/lib/api";
+import { downloadOrderInvoice } from "@/lib/invoice";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
@@ -101,7 +102,17 @@ function PaymentSuccessContent() {
         </p>
       </div>
 
-      <div className="mt-6 flex justify-center gap-3">
+      <div className="mt-6 flex flex-wrap justify-center gap-3">
+        {!isRefundPending && order.paymentStatus === "paid" && (
+          <button
+            type="button"
+            onClick={() => downloadOrderInvoice(order)}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-amber-600"
+          >
+            <FileDown className="h-4 w-4" />
+            Download Invoice PDF
+          </button>
+        )}
         <Link
           href="/dashboard/user/orders"
           className="rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800"

@@ -1,9 +1,13 @@
+"use client";
+
 import Link from "next/link";
 import { Leaf, Mail, MapPin, Phone } from "lucide-react";
+import { useLanguage } from "./LanguageProvider";
 
 export function Footer() {
+  const { t } = useLanguage();
   return (
-    <footer className="border-t border-emerald-950/10 bg-emerald-950 text-emerald-50">
+    <footer className="border-t border-emerald-950/10 bg-emerald-950 text-emerald-50 dark:border-slate-800">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <Link href="/" className="flex items-center gap-2 text-xl font-extrabold text-white">
@@ -13,7 +17,7 @@ export function Footer() {
             <span>KrishiHaat</span>
           </Link>
           <p className="mt-3 text-sm leading-relaxed text-emerald-200/80">
-            Farm-to-Home Harvest Pre-Order Platform connecting verified Bangladeshi farmer groups directly with city buyers.
+            {t.footerTagline}
           </p>
           <div className="mt-4 flex items-center gap-3">
             <a

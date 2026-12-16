@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Calendar, MapPin, Sprout, Store } from "lucide-react";
+import { Calendar, MapPin, Sprout, Star, Store } from "lucide-react";
 import type { Batch } from "@/lib/api";
 
 export function BatchCard({ batch, index = 0 }: { batch: Batch; index?: number }) {
@@ -43,9 +43,17 @@ export function BatchCard({ batch, index = 0 }: { batch: Batch; index?: number }
       </div>
 
       <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-center gap-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
-          <Sprout className="h-3.5 w-3.5" />
-          <span>{batch.cropName}</span>
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+            <Sprout className="h-3.5 w-3.5" />
+            <span>{batch.cropName}</span>
+          </div>
+          {(batch.reviewCount || 0) > 0 && (
+            <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-[11px] font-bold text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">
+              <Star className="h-3 w-3 fill-current" />
+              {batch.averageRating} ({batch.reviewCount})
+            </span>
+          )}
         </div>
 
         <h3 className="mt-1.5 line-clamp-2 text-lg font-bold leading-snug text-slate-900 dark:text-white">

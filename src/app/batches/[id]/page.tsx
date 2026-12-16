@@ -13,9 +13,11 @@ import {
   ArrowLeft,
   AlertCircle,
   Package,
+  Sparkles,
+  Star,
 } from "lucide-react";
 import { toast } from "sonner";
-import { apiFetch, type Batch } from "@/lib/api";
+import { apiFetch, type Batch, type BatchReview } from "@/lib/api";
 import { authClient, syncJwtFromSession, type AppUser } from "@/lib/auth-client";
 import { BD_DISTRICTS } from "@/lib/districts";
 import { Navbar } from "@/components/Navbar";
@@ -29,6 +31,9 @@ export default function BatchDetailPage() {
   const { data: session, isPending: sessionPending } = authClient.useSession();
 
   const [batch, setBatch] = useState<Batch | null>(null);
+  const [reviews, setReviews] = useState<BatchReview[]>([]);
+  const [aiTips, setAiTips] = useState<string | null>(null);
+  const [loadingTips, setLoadingTips] = useState(false);
   const [loading, setLoading] = useState(true);
   const [notFoundState, setNotFoundState] = useState(false);
   const [dbRole, setDbRole] = useState<string | null>(null);
@@ -43,13 +48,14 @@ export default function BatchDetailPage() {
   useEffect(() => {
     if (!id) return;
     let active = true;
-    apiFetch<{ success: boolean; batch: Batch }>(`/api/batches/${id}`)
+    apiFetch<{ success: boolean; batch: Batch; reviews?: BatchReview[] }>(`/api/batches/${id}`)
       .then((res) => {
         if (!active) return;
         if (!res.batch) {
           setNotFoundState(true);
         } else {
           setBatch(res.batch);
+          setReviews(res.reviews || []);
           setQuantityKg(res.batch.minOrderKg || 1);
         }
       })
@@ -182,6 +188,29 @@ export default function BatchDetailPage() {
     } catch (err: unknown) {
       toast.error(err instanceof Error ? err.message : "Failed to place order. Please try again.");
       setSubmitting(false);
+    }
+  };
+
+  const handleGetTips = async () => {
+    if (!batch) return;
+    if (!userLoggedIn) {
+      toast.info("Please log in to get AI storage & recipe tips.");
+      return;
+    }
+    setLoadingTips(true);
+    try {
+      const res = await apiFetch<{ success: boolean; reply: string }>("/api/ai/assist", {
+        method: "POST",
+        auth: true,
+        body: JSON.stringify({
+          message: `Give 2 short storage tips and 1 quick Bangladeshi recipe idea for fresh ${batch.cropName}.`,
+        }),
+      });
+      setAiTips(res.reply);
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : "Could not load tips right now.");
+    } finally {
+      setLoadingTips(false);
     }
   };
 
@@ -318,6 +347,64 @@ export default function BatchDetailPage() {
                     </div>
                   </div>
                 </div>
+              </div>
+
+              {/* AI Storage & Recipe Tips */}
+              <div className="rounded-2xl border border-emerald-950/10 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h3 className="text-base font-bold text-slate-900 dark:text-white">
+                      Storage &amp; Recipe Tips (AI)
+                    </h3>
+                    <p className="text-xs text-slate-500 dark:text-slate-400">
+                      Get quick freshness &amp; kitchen ideas for {batch.cropName}.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={handleGetTips}
+                    disabled={loadingTips}
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-amber-500 px-3.5 py-2 text-xs font-semibold text-white hover:bg-amber-600 disabled:opacity-60"
+                  >
+                    <Sparkles className="h-3.5 w-3.5" />
+                    {loadingTips ? "Loading..." : aiTips ? "Refresh Tips" : "Get AI Tips"}
+                  </button>
+                </div>
+                {aiTips && (
+                  <p className="mt-4 whitespace-pre-line rounded-xl bg-stone-50 p-4 text-sm leading-relaxed text-slate-700 dark:bg-slate-800 dark:text-slate-200">
+                    {aiTips}
+                  </p>
+                )}
+              </div>
+
+              {/* Buyer Reviews */}
+              <div className="rounded-2xl border border-emerald-950/10 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                <div className="flex items-center justify-between">
+                  <h3 className="text-base font-bold text-slate-900 dark:text-white">Buyer Reviews</h3>
+                  {(batch.reviewCount || 0) > 0 && (
+                    <span className="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-700 dark:bg-amber-950/60 dark:text-amber-300">
+                      <Star className="h-3.5 w-3.5 fill-current" />
+                      {batch.averageRating} / 5 ({batch.reviewCount})
+                    </span>
+                  )}
+                </div>
+                {reviews.length === 0 ? (
+                  <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
+                    No buyer reviews yet. Reviews appear once delivered orders are rated.
+                  </p>
+                ) : (
+                  <div className="mt-4 space-y-3">
+                    {reviews.map((rev, idx) => (
+                      <div key={idx} className="rounded-xl bg-stone-50 p-4 dark:bg-slate-800">
+                        <div className="flex items-center justify-between text-xs">
+                          <span className="font-bold text-slate-900 dark:text-white">{rev.buyerName}</span>
+                          <span className="font-semibold text-amber-600 dark:text-amber-400">★ {rev.rating}/5</span>
+                        </div>
+                        <p className="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-300">{rev.review}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
 

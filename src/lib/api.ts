@@ -32,7 +32,16 @@ export interface Batch {
   operatorName: string;
   operatorEmail: string;
   farmName: string;
+  averageRating?: number;
+  reviewCount?: number;
   createdAt?: string;
+}
+
+export interface BatchReview {
+  buyerName: string;
+  rating: number;
+  review: string;
+  reviewedAt: string;
 }
 
 export interface Order {
@@ -56,6 +65,9 @@ export interface Order {
   status: "pending" | "confirmed" | "dispatched" | "delivered" | "failed" | "cancelled";
   paymentStatus: "unpaid" | "paid" | "refund_pending";
   tranId: string;
+  rating?: number;
+  review?: string;
+  reviewedAt?: string;
   createdAt: string;
 }
 

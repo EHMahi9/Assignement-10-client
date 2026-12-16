@@ -17,6 +17,7 @@ import { apiFetch, type Batch } from "@/lib/api";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { BatchCard } from "@/components/BatchCard";
+import { useLanguage } from "@/components/LanguageProvider";
 
 const HOW_IT_WORKS = [
   {
@@ -53,6 +54,7 @@ const TOP_DISTRICTS = [
 ];
 
 export default function HomePage() {
+  const { t } = useLanguage();
   const [batches, setBatches] = useState<Batch[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -80,15 +82,15 @@ export default function HomePage() {
             >
               <span className="inline-flex items-center gap-2 rounded-full bg-emerald-800/80 px-3.5 py-1 text-xs font-semibold text-emerald-200 ring-1 ring-emerald-400/30">
                 <ShieldCheck className="h-3.5 w-3.5 text-amber-300" />
-                Zero Middlemen • Verified Bangladeshi Farms
+                {t.heroBadge}
               </span>
 
               <h1 className="mt-5 text-4xl font-extrabold leading-tight tracking-tight sm:text-5xl">
-                Pre-order This Season&apos;s Harvest, Straight From the Farmer
+                {t.heroTitle}
               </h1>
 
               <p className="mt-4 max-w-xl text-base leading-relaxed text-emerald-100/90">
-                Reserve traceable Rajshahi mangoes, Dinajpur lychees, aromatic Chinigura rice, and Sundarbans honey before harvest day—at a fair price for both grower and buyer.
+                {t.heroSub}
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3.5">
@@ -96,14 +98,14 @@ export default function HomePage() {
                   href="/batches"
                   className="inline-flex items-center gap-2 rounded-xl bg-amber-400 px-6 py-3 text-sm font-bold text-emerald-950 shadow-sm transition-colors hover:bg-amber-300"
                 >
-                  Browse Harvests
+                  {t.browseBtn}
                   <ArrowRight className="h-4 w-4" />
                 </Link>
                 <Link
                   href="/register"
                   className="inline-flex items-center gap-2 rounded-xl border border-emerald-300/40 bg-emerald-800/40 px-6 py-3 text-sm font-bold text-white transition-colors hover:bg-emerald-800"
                 >
-                  Sell Your Harvest
+                  {t.sellBtn}
                 </Link>
               </div>
             </motion.div>
@@ -130,17 +132,17 @@ export default function HomePage() {
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-                Open Harvest Batches
+                {t.openHeading}
               </h2>
               <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
-                Latest upcoming harvests ready for direct pre-order.
+                {t.openSub}
               </p>
             </div>
             <Link
               href="/batches"
               className="inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 hover:text-emerald-800 dark:text-emerald-400"
             >
-              View all batches
+              {t.viewAll}
               <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -171,16 +173,23 @@ export default function HomePage() {
           <div className="mx-auto max-w-6xl px-4">
             <div className="text-center">
               <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-                How KrishiHaat Works
+                {t.howHeading}
               </h2>
               <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-                Four transparent steps from the orchard to your kitchen.
+                {t.howSub}
               </p>
             </div>
 
             <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {HOW_IT_WORKS.map((item) => (
-                <div key={item.step} className="rounded-2xl border border-slate-100 bg-stone-50 p-6 dark:border-slate-800 dark:bg-slate-900">
+              {HOW_IT_WORKS.map((item, idx) => (
+                <motion.div
+                  key={item.step}
+                  initial={{ opacity: 0, y: 16 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.35, delay: idx * 0.06 }}
+                  className="rounded-2xl border border-slate-100 bg-stone-50 p-6 dark:border-slate-800 dark:bg-slate-900"
+                >
                   <div className="flex items-center justify-between">
                     <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 dark:bg-emerald-950">
                       {item.icon}
@@ -189,7 +198,7 @@ export default function HomePage() {
                   </div>
                   <h3 className="mt-4 text-base font-bold text-slate-900 dark:text-white">{item.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">{item.desc}</p>
-                </div>
+                </motion.div>
               ))}
             </div>
           </div>
@@ -200,10 +209,10 @@ export default function HomePage() {
           <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
             <div>
               <h2 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-                Why Buy Direct From Verified Farmers?
+                {t.whyHeading}
               </h2>
               <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                Traditional supply chains pass seasonal produce through multiple middlemen, delaying delivery and raising prices. KrishiHaat lets you trace every kilogram back to an admin-verified cooperative.
+                {t.whySub}
               </p>
               <ul className="mt-6 space-y-3 text-sm text-slate-700 dark:text-slate-300">
                 <li className="flex items-center gap-2.5">

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans } from "next/font/google";
 import { Toaster } from "sonner";
 import { HarvestAssistant } from "@/components/HarvestAssistant";
+import { LanguageProvider } from "@/components/LanguageProvider";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import "./globals.css";
 
@@ -32,9 +33,11 @@ export default function RootLayout({
         className={`${plusJakarta.variable} font-sans antialiased bg-stone-50 text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100`}
       >
         <ThemeProvider>
-          {children}
-          <HarvestAssistant />
-          <Toaster richColors position="top-right" />
+          <LanguageProvider>
+            {children}
+            <HarvestAssistant />
+            <Toaster richColors position="top-right" />
+          </LanguageProvider>
         </ThemeProvider>
       </body>
     </html>
