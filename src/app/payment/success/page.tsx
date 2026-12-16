@@ -1,40 +1,120 @@
-import { Suspense } from 'react';
-import Link from 'next/link';
+"use client";
 
-async function SuccessContent({
-  searchParams,
-}: {
-  searchParams: Promise<{ tranId?: string }>;
-}) {
-  const { tranId } = await searchParams;
-  return (
-    <p className="mt-2 text-sm text-slate-600">
-      Your railway ticket has been confirmed.{tranId ? ` Transaction ID: ${tranId}` : ''}
-    </p>
-  );
-}
+import { Suspense, useEffect, useState } from "react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import { AlertTriangle, CheckCircle2, XCircle } from "lucide-react";
+import { apiFetch, type Order } from "@/lib/api";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
 
-export default function PaymentSuccessPage({
-  searchParams,
-}: {
-  searchParams: Promise<{ tranId?: string }>;
-}) {
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
-      <div className="max-w-md rounded-xl border bg-white p-6 text-center shadow-sm">
-        <h1 className="text-2xl font-bold text-emerald-700">Payment Successful</h1>
-        <Suspense fallback={<p className="mt-2 text-sm text-slate-500">Loading details...</p>}>
-          <SuccessContent searchParams={searchParams} />
-        </Suspense>
-        <div className="mt-5 flex justify-center gap-3">
-          <Link href="/bookings" className="rounded-md bg-emerald-700 px-4 py-2 text-sm text-white">
-            View My Bookings
+function PaymentSuccessContent() {
+  const params = useSearchParams();
+  const tranId = params.get("tranId");
+  const oversold = params.get("oversold") === "true";
+  const [order, setOrder] = useState<Order | null>(null);
+  const [loading, setLoading] = useState(Boolean(tranId));
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!tranId) {
+      setLoading(false);
+      setError("Missing transaction ID.");
+      return;
+    }
+    apiFetch<{ success: boolean; order: Order }>(`/api/orders/by-tran/${encodeURIComponent(tranId)}`, {
+      auth: true,
+    })
+      .then((res) => setOrder(res.order))
+      .catch((err) => setError(err instanceof Error ? err.message : "Could not verify order."))
+      .finally(() => setLoading(false));
+  }, [tranId]);
+
+  if (loading) {
+    return (
+      <div className="w-full max-w-lg rounded-2xl border bg-white p-8 text-center shadow-sm">
+        <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-emerald-700 border-t-transparent" />
+        <p className="mt-4 text-sm text-slate-600">Verifying your payment receipt...</p>
+      </div>
+    );
+  }
+
+  if (error || !order) {
+    return (
+      <div className="w-full max-w-lg rounded-2xl border border-rose-200 bg-white p-8 text-center shadow-sm">
+        <XCircle className="mx-auto h-12 w-12 text-rose-600" />
+        <h1 className="mt-4 text-2xl font-extrabold text-slate-900">Unable to Verify Order</h1>
+        <p className="mt-2 text-sm text-slate-600">
+          {error || "Please log in with the buyer account that placed this order to view confirmation."}
+        </p>
+        <div className="mt-6 flex justify-center gap-3">
+          <Link href="/dashboard/user/orders" className="rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white">
+            My Orders
           </Link>
-          <Link href="/" className="rounded-md border px-4 py-2 text-sm">
-            Home
+          <Link href="/batches" className="rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700">
+            Browse Batches
           </Link>
         </div>
       </div>
+    );
+  }
+
+  const isRefundPending = oversold || order.paymentStatus === "refund_pending";
+
+  return (
+    <div className="w-full max-w-lg rounded-2xl border border-emerald-950/10 bg-white p-8 text-center shadow-sm">
+      {isRefundPending ? (
+        <AlertTriangle className="mx-auto h-12 w-12 text-amber-500" />
+      ) : (
+        <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" />
+      )}
+
+      <h1 className="mt-4 text-2xl font-extrabold text-slate-900">
+        {isRefundPending ? "Batch Sold Out — Refund Pending" : "Pre-Order Confirmed!"}
+      </h1>
+      <p className="mt-2 text-sm text-slate-600">
+        {isRefundPending
+          ? "Another buyer purchased the remaining kilograms at the exact same moment. Your payment was recorded and marked for refund."
+          : "Your payment via SSLCommerz has been validated and your harvest share is reserved."}
+      </p>
+
+      <div className="mt-6 rounded-xl bg-stone-50 p-4 text-left text-sm">
+        <p><span className="font-semibold">Batch:</span> {order.batchTitle}</p>
+        <p className="mt-1"><span className="font-semibold">Quantity:</span> {order.quantityKg} kg</p>
+        <p className="mt-1"><span className="font-semibold">Total Paid:</span> ৳{order.totalAmount}</p>
+        <p className="mt-1 break-all text-xs text-slate-500">
+          <span className="font-semibold">Transaction ID:</span> {order.tranId}
+        </p>
+      </div>
+
+      <div className="mt-6 flex justify-center gap-3">
+        <Link
+          href="/dashboard/user/orders"
+          className="rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800"
+        >
+          Go to My Orders
+        </Link>
+        <Link
+          href="/batches"
+          className="rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+        >
+          Browse More
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+export default function PaymentSuccessPage() {
+  return (
+    <div className="flex min-h-screen flex-col bg-stone-50">
+      <Navbar />
+      <main className="flex flex-1 items-center justify-center px-4 py-12">
+        <Suspense fallback={<div className="h-64 w-full max-w-lg animate-pulse rounded-2xl bg-slate-200" />}>
+          <PaymentSuccessContent />
+        </Suspense>
+      </main>
+      <Footer />
     </div>
   );
 }

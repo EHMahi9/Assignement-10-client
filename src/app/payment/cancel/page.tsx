@@ -1,17 +1,28 @@
-import Link from 'next/link';
+import Link from "next/link";
+import { Ban } from "lucide-react";
+import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
 
 export default function PaymentCancelPage() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-50 px-4">
-      <div className="max-w-md rounded-xl border bg-white p-6 text-center shadow-sm">
-        <h1 className="text-2xl font-bold text-amber-600">Payment Cancelled</h1>
-        <p className="mt-2 text-sm text-slate-600">
-          You cancelled the SSLCommerz payment session.
-        </p>
-        <Link href="/" className="mt-5 inline-block rounded-md border px-4 py-2 text-sm">
-          Back to Home
-        </Link>
-      </div>
+    <div className="flex min-h-screen flex-col bg-stone-50">
+      <Navbar />
+      <main className="flex flex-1 items-center justify-center px-4 py-12">
+        <div className="w-full max-w-md rounded-2xl border border-amber-200 bg-white p-8 text-center shadow-sm">
+          <Ban className="mx-auto h-12 w-12 text-amber-600" />
+          <h1 className="mt-4 text-2xl font-extrabold text-slate-900">Payment Cancelled</h1>
+          <p className="mt-2 text-sm text-slate-600">
+            You cancelled the payment session. Nothing was charged.
+          </p>
+          <Link
+            href="/batches"
+            className="mt-6 inline-block rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-800"
+          >
+            Back to Batches
+          </Link>
+        </div>
+      </main>
+      <Footer />
     </div>
   );
 }
