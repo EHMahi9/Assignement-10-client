@@ -12,12 +12,11 @@ import {
   Truck,
   ArrowLeft,
   AlertCircle,
-  CheckCircle2,
   Package,
 } from "lucide-react";
 import { toast } from "sonner";
 import { apiFetch, type Batch } from "@/lib/api";
-import { authClient, syncJwtFromSession } from "@/lib/auth-client";
+import { authClient, syncJwtFromSession, type AppUser } from "@/lib/auth-client";
 import { BD_DISTRICTS } from "@/lib/districts";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -43,9 +42,10 @@ export default function BatchDetailPage() {
 
   useEffect(() => {
     if (!id) return;
-    setLoading(true);
+    let active = true;
     apiFetch<{ success: boolean; batch: Batch }>(`/api/batches/${id}`)
       .then((res) => {
+        if (!active) return;
         if (!res.batch) {
           setNotFoundState(true);
         } else {
@@ -54,11 +54,14 @@ export default function BatchDetailPage() {
         }
       })
       .catch(() => {
-        setNotFoundState(true);
+        if (active) setNotFoundState(true);
       })
       .finally(() => {
-        setLoading(false);
+        if (active) setLoading(false);
       });
+    return () => {
+      active = false;
+    };
   }, [id]);
 
   // Sync JWT when session is available
@@ -112,7 +115,7 @@ export default function BatchDetailPage() {
   }
 
   // Pre-order validations & rules
-  const role = dbRole || (session?.user as any)?.role || "user";
+  const role = dbRole || (session?.user as unknown as AppUser)?.role || "user";
   const userLoggedIn = !!session?.user;
 
   const harvestPassed = new Date(batch.harvestDate) < new Date();
@@ -176,8 +179,8 @@ export default function BatchDetailPage() {
       } else {
         throw new Error("Failed to initialize payment gateway.");
       }
-    } catch (err: any) {
-      toast.error(err?.message || "Failed to place order. Please try again.");
+    } catch (err: unknown) {
+      toast.error(err instanceof Error ? err.message : "Failed to place order. Please try again.");
       setSubmitting(false);
     }
   };

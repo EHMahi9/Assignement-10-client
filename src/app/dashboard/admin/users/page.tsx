@@ -30,7 +30,10 @@ export default function AdminUsersPage() {
   }
 
   useEffect(() => {
-    loadUsers(roleFilter).catch(() => setUsers([]));
+    const qs = roleFilter !== "all" ? `?role=${roleFilter}` : "";
+    apiFetch<{ success: boolean; users: AdminUserRow[] }>(`/api/admin/users${qs}`, { auth: true })
+      .then((res) => setUsers(res.users || []))
+      .catch(() => setUsers([]));
   }, [roleFilter]);
 
   async function toggleVerify(u: AdminUserRow) {

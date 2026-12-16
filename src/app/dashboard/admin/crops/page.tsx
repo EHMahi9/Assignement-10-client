@@ -23,7 +23,9 @@ export default function AdminCropsPage() {
   }
 
   useEffect(() => {
-    loadCrops().catch(() => setCrops([]));
+    apiFetch<{ success: boolean; crops: Crop[] }>("/api/crops")
+      .then((res) => setCrops(res.crops || []))
+      .catch(() => setCrops([]));
   }, []);
 
   function openNew() {

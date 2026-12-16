@@ -22,25 +22,24 @@ export function Navbar({ onOpenAi }: { onOpenAi?: () => void }) {
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
   useEffect(() => {
-    if (session?.user) {
-      syncJwtFromSession().then((res) => {
-        if (res.user) setDbUser(res.user);
-      });
-    } else {
-      setDbUser(null);
-    }
+    if (!session?.user) return;
+    let active = true;
+    syncJwtFromSession().then((res) => {
+      if (active && res.user) setDbUser(res.user);
+    });
+    return () => {
+      active = false;
+    };
   }, [session?.user]);
 
-  const activeUser: AppUser | null =
-    dbUser ||
-    (session?.user
-      ? {
-          name: session.user.name,
-          email: session.user.email,
-          image: session.user.image || undefined,
-          role: ((session.user as unknown as AppUser).role || "user") as AppUser["role"],
-        }
-      : null);
+  const activeUser: AppUser | null = session?.user
+    ? dbUser || {
+        name: session.user.name,
+        email: session.user.email,
+        image: session.user.image || undefined,
+        role: ((session.user as unknown as AppUser).role || "user") as AppUser["role"],
+      }
+    : null;
 
   async function handleLogout() {
     await authClient.signOut();

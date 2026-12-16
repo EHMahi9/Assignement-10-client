@@ -31,14 +31,8 @@ function BatchesContent() {
   const [batchesData, setBatchesData] = useState<BatchesResponse | null>(null);
   const [loading, setLoading] = useState(true);
 
-  // Sync search input if URL search changes externally
   useEffect(() => {
-    setSearchInput(search);
-  }, [search]);
-
-  // Fetch batches when URL params change
-  useEffect(() => {
-    setLoading(true);
+    let active = true;
     const params = new URLSearchParams();
     params.set("status", "open");
     if (search) params.set("search", search);
@@ -50,14 +44,17 @@ function BatchesContent() {
 
     apiFetch<BatchesResponse>(`/api/batches?${params.toString()}`)
       .then((res) => {
-        setBatchesData(res);
+        if (active) setBatchesData(res);
       })
       .catch(() => {
-        setBatchesData({ success: false, batches: [], total: 0, page: 1, totalPages: 1 });
+        if (active) setBatchesData({ success: false, batches: [], total: 0, page: 1, totalPages: 1 });
       })
       .finally(() => {
-        setLoading(false);
+        if (active) setLoading(false);
       });
+    return () => {
+      active = false;
+    };
   }, [search, category, district, sort, page]);
 
   const updateFilters = (newParams: Record<string, string>) => {

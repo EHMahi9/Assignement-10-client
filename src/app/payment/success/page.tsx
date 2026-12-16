@@ -17,11 +17,7 @@ function PaymentSuccessContent() {
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!tranId) {
-      setLoading(false);
-      setError("Missing transaction ID.");
-      return;
-    }
+    if (!tranId) return;
     apiFetch<{ success: boolean; order: Order }>(`/api/orders/by-tran/${encodeURIComponent(tranId)}`, {
       auth: true,
     })
@@ -29,6 +25,24 @@ function PaymentSuccessContent() {
       .catch((err) => setError(err instanceof Error ? err.message : "Could not verify order."))
       .finally(() => setLoading(false));
   }, [tranId]);
+
+  if (!tranId) {
+    return (
+      <div className="w-full max-w-lg rounded-2xl border border-rose-200 bg-white p-8 text-center shadow-sm">
+        <XCircle className="mx-auto h-12 w-12 text-rose-600" />
+        <h1 className="mt-4 text-2xl font-extrabold text-slate-900">Unable to Verify Order</h1>
+        <p className="mt-2 text-sm text-slate-600">Missing transaction ID.</p>
+        <div className="mt-6 flex justify-center gap-3">
+          <Link href="/dashboard/user/orders" className="rounded-xl bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white">
+            My Orders
+          </Link>
+          <Link href="/batches" className="rounded-xl border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700">
+            Browse Batches
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   if (loading) {
     return (

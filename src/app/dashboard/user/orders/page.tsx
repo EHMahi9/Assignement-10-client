@@ -25,12 +25,21 @@ export default function UserOrdersPage() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    setLoading(true);
+    let active = true;
     const qs = filter !== "all" ? `?status=${filter}` : "";
     apiFetch<{ success: boolean; orders: Order[] }>(`/api/orders/my${qs}`, { auth: true })
-      .then((res) => setOrders(res.orders || []))
-      .catch(() => setOrders([]))
-      .finally(() => setLoading(false));
+      .then((res) => {
+        if (active) setOrders(res.orders || []);
+      })
+      .catch(() => {
+        if (active) setOrders([]);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+    return () => {
+      active = false;
+    };
   }, [filter]);
 
   return (

@@ -19,7 +19,6 @@ export default function OperatorMyBatchesPage() {
   } | null>(null);
 
   async function loadBatches() {
-    setLoading(true);
     try {
       const res = await apiFetch<{ success: boolean; batches: Batch[] }>("/api/batches/my", {
         auth: true,
@@ -33,7 +32,10 @@ export default function OperatorMyBatchesPage() {
   }
 
   useEffect(() => {
-    loadBatches();
+    apiFetch<{ success: boolean; batches: Batch[] }>("/api/batches/my", { auth: true })
+      .then((res) => setBatches(res.batches || []))
+      .catch(() => setBatches([]))
+      .finally(() => setLoading(false));
   }, []);
 
   async function handleStatusChange(batch: Batch, nextStatus: "dispatched" | "delivered" | "cancelled") {
