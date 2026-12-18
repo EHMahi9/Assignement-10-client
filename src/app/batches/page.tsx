@@ -153,7 +153,7 @@ function BatchesContent() {
                 <select
                   value={category}
                   onChange={(e) => updateFilters({ category: e.target.value })}
-                  className="w-full rounded-xl border border-slate-200 bg-stone-50/50 py-2.5 px-3 text-sm text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="w-full rounded-xl border border-slate-200 bg-stone-50/50 py-2.5 px-3 text-sm text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:bg-slate-800"
                 >
                   <option value="">All Categories</option>
                   {CROP_CATEGORIES.map((cat) => (
@@ -169,7 +169,7 @@ function BatchesContent() {
                 <select
                   value={district}
                   onChange={(e) => updateFilters({ district: e.target.value })}
-                  className="w-full rounded-xl border border-slate-200 bg-stone-50/50 py-2.5 px-3 text-sm text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="w-full rounded-xl border border-slate-200 bg-stone-50/50 py-2.5 px-3 text-sm text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:bg-slate-800"
                 >
                   <option value="">All Districts</option>
                   {BD_DISTRICTS.map((dist) => (
@@ -185,7 +185,7 @@ function BatchesContent() {
                 <select
                   value={sort}
                   onChange={(e) => updateFilters({ sort: e.target.value })}
-                  className="w-full rounded-xl border border-slate-200 bg-stone-50/50 py-2.5 px-3 text-sm text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
+                  className="w-full rounded-xl border border-slate-200 bg-stone-50/50 py-2.5 px-3 text-sm text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white dark:focus:bg-slate-800"
                 >
                   <option value="newest">Newest First</option>
                   <option value="price-asc">Price: Low to High</option>

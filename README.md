@@ -22,7 +22,7 @@ KrishiHaat enables buyers to pre-order upcoming seasonal harvests directly from 
 - **AI Harvest Assistant**: Floating buyer chat assistant & Operator AI batch description generator powered by Google Gemini via the backend
 
 ## NPM Packages Used
-- `next`, `react`, `react-dom`, `better-auth`, `framer-motion`, `lucide-react`, `recharts`, `sonner`, `class-variance-authority`, `tailwindcss`
+- `next`, `react`, `react-dom`, `better-auth`, `framer-motion`, `lucide-react`, `recharts`, `sonner`, `jspdf`, `class-variance-authority`, `tailwindcss`
 
 ## Local Setup
 ```bash
