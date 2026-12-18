@@ -43,7 +43,28 @@ export default function BatchDetailPage() {
   const [deliveryDistrict, setDeliveryDistrict] = useState<string>("Dhaka");
   const [deliveryAddress, setDeliveryAddress] = useState<string>("");
   const [phone, setPhone] = useState<string>("");
+  const [paymentMethods, setPaymentMethods] = useState<{ sslcommerz: boolean; stripe: boolean }>({
+    sslcommerz: false,
+    stripe: false,
+  });
+  const [methodsLoaded, setMethodsLoaded] = useState(false);
+  const [paymentMethod, setPaymentMethod] = useState<"sslcommerz" | "stripe">("stripe");
   const [submitting, setSubmitting] = useState(false);
+
+  useEffect(() => {
+    apiFetch<{ success: boolean; sslcommerz: boolean; stripe: boolean }>("/api/payments/methods")
+      .then((res) => {
+        const next = { sslcommerz: Boolean(res.sslcommerz), stripe: Boolean(res.stripe) };
+        setPaymentMethods(next);
+        if (next.sslcommerz) {
+          setPaymentMethod("sslcommerz");
+        } else if (next.stripe) {
+          setPaymentMethod("stripe");
+        }
+      })
+      .catch(() => {})
+      .finally(() => setMethodsLoaded(true));
+  }, []);
 
   useEffect(() => {
     if (!id) return;
@@ -176,6 +197,7 @@ export default function BatchDetailPage() {
           deliveryDistrict,
           deliveryAddress,
           buyerPhone: phone,
+          paymentMethod,
         }),
       });
 
@@ -531,6 +553,59 @@ export default function BatchDetailPage() {
                         onChange={(e) => setQuantityKg(parseInt(e.target.value) || batch.minOrderKg)}
                         className="mt-1 w-full rounded-xl border border-slate-200 bg-stone-50/50 py-2.5 px-3 text-xs text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-800 dark:text-white"
                       />
+                    </div>
+
+                    {/* Payment Gateway Selector */}
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300">
+                        Payment Gateway *
+                      </label>
+                      <div className="mt-1.5 grid grid-cols-1 gap-2">
+                        {[
+                          {
+                            id: "sslcommerz" as const,
+                            label: "SSLCommerz (bKash, Nagad, Cards)",
+                            active: paymentMethods.sslcommerz,
+                            badge: !methodsLoaded ? "Checking..." : paymentMethods.sslcommerz ? "Active" : "Sandbox Offline",
+                          },
+                          {
+                            id: "stripe" as const,
+                            label: "Stripe Checkout (Cards — BDT)",
+                            active: paymentMethods.stripe,
+                            badge: !methodsLoaded ? "Checking..." : paymentMethods.stripe ? "Active" : "Not Configured",
+                          },
+                        ].map((gw) => {
+                          const selected = paymentMethod === gw.id;
+                          return (
+                            <button
+                              key={gw.id}
+                              type="button"
+                              onClick={() => setPaymentMethod(gw.id)}
+                              className={`flex items-center justify-between rounded-xl border px-3 py-2.5 text-left text-xs transition-colors ${
+                                selected
+                                  ? "border-emerald-600 bg-emerald-50/70 text-emerald-950 dark:border-emerald-500 dark:bg-emerald-950/50 dark:text-white"
+                                  : "border-slate-200 bg-stone-50/50 text-slate-700 hover:border-slate-300 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300"
+                              }`}
+                            >
+                              <span className="font-semibold">{gw.label}</span>
+                              <span
+                                className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                                  gw.active
+                                    ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-900/70 dark:text-emerald-300"
+                                    : "bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-300"
+                                }`}
+                              >
+                                {gw.badge}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                      {paymentMethod === "sslcommerz" && !paymentMethods.sslcommerz && (
+                        <p className="mt-1.5 text-[11px] text-amber-700 dark:text-amber-400">
+                          SSLCommerz sandbox credentials are currently unavailable on the server; switch to Stripe above to pay immediately.
+                        </p>
+                      )}
                     </div>
 
                     {/* Live summary */}

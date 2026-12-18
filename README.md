@@ -18,7 +18,7 @@ KrishiHaat enables buyers to pre-order upcoming seasonal harvests directly from 
 - Next.js App Router + Tailwind CSS + shadcn/ui + Framer Motion animations
 - BetterAuth email/password & Google authentication with 64-district selector and role-protected dashboards (`/dashboard/user`, `/dashboard/operator`, `/dashboard/admin`, `/dashboard/profile`)
 - URL-synced server-side search, category/district filters, sorting, and pagination (`/batches`)
-- Batch details & live pre-order calculator with SSLCommerz checkout (`/batches/[id]`, `/payment/{success,fail,cancel}`)
+- Batch details & live pre-order calculator with SSLCommerz & Stripe Checkout BDT payment (`/batches/[id]`, `/payment/{success,fail,cancel}`)
 - **AI Harvest Assistant**: Floating buyer chat assistant & Operator AI batch description generator powered by Google Gemini via the backend
 
 ## NPM Packages Used

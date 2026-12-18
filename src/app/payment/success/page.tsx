@@ -90,7 +90,7 @@ function PaymentSuccessContent() {
       <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
         {isRefundPending
           ? "Another buyer purchased the remaining kilograms at the exact same moment. Your payment was recorded and marked for refund."
-          : "Your payment via SSLCommerz has been validated and your harvest share is reserved."}
+          : "Your payment has been validated and your harvest share is reserved."}
       </p>
 
       <div className="mt-6 rounded-xl bg-stone-50 p-4 text-left text-sm dark:bg-slate-800">

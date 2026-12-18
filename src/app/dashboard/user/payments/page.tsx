@@ -18,7 +18,7 @@ export default function UserPaymentsPage() {
   return (
     <DashboardShell allowedRoles={["user"]}>
       <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Payment History</h1>
-      <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">All SSLCommerz payment attempts and confirmed receipts.</p>
+      <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">All SSLCommerz and Stripe payment attempts and confirmed receipts.</p>
 
       {loading ? (
         <div className="mt-6 h-48 animate-pulse rounded-2xl bg-slate-200 dark:bg-slate-800" />
