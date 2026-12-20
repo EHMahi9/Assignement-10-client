@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Bot, Send, Sparkles, X } from "lucide-react";
 import { apiFetch } from "@/lib/api";
-import { getStoredToken, syncJwtFromSession } from "@/lib/auth-client";
+import { authClient, clearStoredToken, getStoredToken, syncJwtFromSession } from "@/lib/auth-client";
 
 interface Message {
   role: "user" | "bot";
@@ -11,6 +11,7 @@ interface Message {
 }
 
 export function HarvestAssistant() {
+  const { data: session } = authClient.useSession();
   const [open, setOpen] = useState(false);
   const [prompt, setPrompt] = useState("");
   const [loading, setLoading] = useState(false);
@@ -31,6 +32,15 @@ export function HarvestAssistant() {
     setLoading(true);
 
     try {
+      if (!session?.user) {
+        clearStoredToken();
+        setMessages((prev) => [
+          ...prev,
+          { role: "bot", text: "Please log in first to chat with the KrishiHaat AI Harvest Assistant." },
+        ]);
+        return;
+      }
+
       let token = getStoredToken();
       if (!token) {
         const synced = await syncJwtFromSession();
